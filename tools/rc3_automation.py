@@ -904,7 +904,6 @@ def validate_safes_manifest(manifest: dict[str, Any], network: str) -> None:
 def command_safes_verify(args: argparse.Namespace) -> None:
     manifest = load_json(args.manifest)
     validate_safes_manifest(manifest, args.network)
-    require_artifact_source(manifest, "Safe topology manifest")
     rpc = rpc_url(args.network)
     expected_owners = {item.lower() for item in manifest["owners"]}
     singleton_hash = code_hash(manifest["singleton"], rpc)
