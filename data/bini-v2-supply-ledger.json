@@ -1,17 +1,17 @@
 {
   "ledgerVersion": "bini-v2-phase1-nine-safe-v1",
   "phase": "PHASE_1",
-  "illustrativeInputs": true,
+  "illustrativeInputs": false,
   "totalSupplyRaw": "1000000000000000000000000000",
   "allocations": [
-    {"allocationId":"rewards-year-1","economicPool":"Rewards","category":"Rewards Year 1","recipientConfigKey":"rewardsY1Safe","recipient":"0x0000000000000000000000000000000000002001","amountRaw":"210000000000000000000000000"},
-    {"allocationId":"rewards-year-2-reserve","economicPool":"Rewards","category":"Rewards Year 2 Reserve","recipientConfigKey":"rewardsY2ReserveSafe","recipient":"0x0000000000000000000000000000000000002002","amountRaw":"180000000000000000000000000"},
-    {"allocationId":"rewards-year-3-reserve","economicPool":"Rewards","category":"Rewards Year 3 Reserve","recipientConfigKey":"rewardsY3ReserveSafe","recipient":"0x0000000000000000000000000000000000002003","amountRaw":"120000000000000000000000000"},
-    {"allocationId":"rewards-year-4-reserve","economicPool":"Rewards","category":"Rewards Year 4 Reserve","recipientConfigKey":"rewardsY4ReserveSafe","recipient":"0x0000000000000000000000000000000000002004","amountRaw":"90000000000000000000000000"},
-    {"allocationId":"team-founders-reserve","economicPool":"Team & Founders","category":"Team & Founders Reserve","recipientConfigKey":"teamFoundersReserveSafe","recipient":"0x0000000000000000000000000000000000002005","amountRaw":"150000000000000000000000000"},
-    {"allocationId":"marketing-operations","economicPool":"Marketing","category":"Marketing Operations","recipientConfigKey":"marketingOperationsSafe","recipient":"0x0000000000000000000000000000000000002006","amountRaw":"5000000000000000000000000"},
-    {"allocationId":"marketing-milestone-reserve","economicPool":"Marketing","category":"Marketing Milestone Reserve","recipientConfigKey":"marketingMilestoneReserveSafe","recipient":"0x0000000000000000000000000000000000002007","amountRaw":"95000000000000000000000000"},
-    {"allocationId":"ecosystem-reserve","economicPool":"Ecosystem Reserve","category":"Ecosystem Reserve","recipientConfigKey":"ecosystemReserveSafe","recipient":"0x0000000000000000000000000000000000002008","amountRaw":"100000000000000000000000000"},
-    {"allocationId":"dex-liquidity-reserve","economicPool":"DEX Liquidity","category":"DEX Liquidity Reserve","recipientConfigKey":"liquidityReserveSafe","recipient":"0x0000000000000000000000000000000000002009","amountRaw":"50000000000000000000000000"}
+    {"allocationId":"rewards-year-1","economicPool":"Rewards","category":"Rewards Year 1","recipientConfigKey":"rewardsY1Safe","recipient":"0x8ce8072a64607cd867ef560df4bddb94385b1720","amountRaw":"210000000000000000000000000"},
+    {"allocationId":"rewards-year-2-reserve","economicPool":"Rewards","category":"Rewards Year 2 Reserve","recipientConfigKey":"rewardsY2ReserveSafe","recipient":"0xb6e6d404e1ef3c5bf4254dc9f5e329ffa55464e6","amountRaw":"180000000000000000000000000"},
+    {"allocationId":"rewards-year-3-reserve","economicPool":"Rewards","category":"Rewards Year 3 Reserve","recipientConfigKey":"rewardsY3ReserveSafe","recipient":"0xcb7cf71aafddc61d614bbe625a13c2b19c8f3443","amountRaw":"120000000000000000000000000"},
+    {"allocationId":"rewards-year-4-reserve","economicPool":"Rewards","category":"Rewards Year 4 Reserve","recipientConfigKey":"rewardsY4ReserveSafe","recipient":"0xd3f85d499ec9203958fdaee4f1f6543f923e4c07","amountRaw":"90000000000000000000000000"},
+    {"allocationId":"team-founders-reserve","economicPool":"Team & Founders","category":"Team & Founders Reserve","recipientConfigKey":"teamFoundersReserveSafe","recipient":"0xe10b03b4a68c8e0a57a8e2ef51ccca7214b7e88a","amountRaw":"150000000000000000000000000"},
+    {"allocationId":"marketing-operations","economicPool":"Marketing","category":"Marketing Operations","recipientConfigKey":"marketingOperationsSafe","recipient":"0x7a4d1cc66c9d5c65708d0be3e3504520682a6964","amountRaw":"5000000000000000000000000"},
+    {"allocationId":"marketing-milestone-reserve","economicPool":"Marketing","category":"Marketing Milestone Reserve","recipientConfigKey":"marketingMilestoneReserveSafe","recipient":"0x877568a67b97d5aa637e210d56c258ac82413b37","amountRaw":"95000000000000000000000000"},
+    {"allocationId":"ecosystem-reserve","economicPool":"Ecosystem Reserve","category":"Ecosystem Reserve","recipientConfigKey":"ecosystemReserveSafe","recipient":"0xba71f0f781292a2de4ba4e1215d7109a014de19b","amountRaw":"100000000000000000000000000"},
+    {"allocationId":"dex-liquidity-reserve","economicPool":"DEX Liquidity","category":"DEX Liquidity Reserve","recipientConfigKey":"liquidityReserveSafe","recipient":"0x902fb9c0583abee5ebee9a3db7ec71b45eb08c26","amountRaw":"50000000000000000000000000"}
   ]
 }
