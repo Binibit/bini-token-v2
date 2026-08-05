@@ -1,0 +1,88 @@
+{
+  "broadcastReceipt": "broadcast/DeploySafeTopology.s.sol/1/run-latest.json",
+  "chainId": 1,
+  "createdAt": "2026-08-05T13:04:14+00:00",
+  "deploymentBlockEnd": 25688855,
+  "deploymentBlockStart": 25688855,
+  "mainnetProduction": true,
+  "multiSend": "0x38869bf66a61cF6bDB996A6aE40D5853Fd43B526",
+  "multiSendRuntimeCodeHash": "0x0e4f7fc66550a322d1e7688e181b75e217e662a4f3f4d6a29b22bc61217c4b77",
+  "network": "mainnet",
+  "owners": [
+    "0xa6943955b5c13990dF9481722E71B5ed1EAe1679",
+    "0x54a9330f259377BcaC73b720a893603105D1B722",
+    "0x7c5cd5E2Be72DFEfCd36f33Fb132851667316624"
+  ],
+  "proxyFactory": "0x4e1DCf7AD4e460CfD30791CCC4F9c8a4f820ec67",
+  "proxyFactoryRuntimeCodeHash": "0x50c3cdc4074750a7a974204a716c999edd37482f907608d960b2b025ee0b3317",
+  "safeProxyRuntimeCodeHash": "0xd7d408ebcd99b2b70be43e20253d6d92a8ea8fab29bd3be7f55b10032331fb4c",
+  "safeVersion": "1.4.1",
+  "safes": [
+    {
+      "address": "0x03B344582302b42dcE1DBbFE841F861edBA3df2f",
+      "creationTransaction": "0xfee92b0e72e3f9a8876fe4217dfbcc380ac7fec53083fd9165fd5045e6081908",
+      "purpose": "GOVERNANCE_SAFE"
+    },
+    {
+      "address": "0x5477D8bb93cbC48442b58758d4475D36F8F79e5a",
+      "creationTransaction": "0x22c28129982670551e1270a2838e23722e2a91cc1acf4c22d2af8c9a7c7215d1",
+      "purpose": "SECURITY_SAFE"
+    },
+    {
+      "address": "0xA17436C35d50d79731A0CAd9fd05a088e1Db6f09",
+      "creationTransaction": "0xf545c655d085fc4ef486903ae8e9a1c4e66c3e152c584db5dedbc55cf9794122",
+      "purpose": "GENESIS_DISTRIBUTION_SAFE"
+    },
+    {
+      "address": "0x8ce8072a64607cd867ef560df4bddb94385b1720",
+      "creationTransaction": "0xb5133ef4e60a3f5718448aea061b4a6690f8d1993ae966baa6ec55a58fa6a54c",
+      "purpose": "REWARDS_Y1_SAFE"
+    },
+    {
+      "address": "0xb6e6d404e1ef3c5bf4254dc9f5e329ffa55464e6",
+      "creationTransaction": "0x17b1baff70e4da71a7283be1ae613fdfc72a6879abd44a63ac069cfe7cccb476",
+      "purpose": "REWARDS_Y2_RESERVE_SAFE"
+    },
+    {
+      "address": "0xcb7cf71aafddc61d614bbe625a13c2b19c8f3443",
+      "creationTransaction": "0xc5763c2f3851cba454a21817fda394814508a5b72253c8cc8724b36ca2f76c1d",
+      "purpose": "REWARDS_Y3_RESERVE_SAFE"
+    },
+    {
+      "address": "0xd3f85d499ec9203958fdaee4f1f6543f923e4c07",
+      "creationTransaction": "0xdce366ddd46d867e48590523dfed13f6405a424ff08f1565b38dffbc44f09cc0",
+      "purpose": "REWARDS_Y4_RESERVE_SAFE"
+    },
+    {
+      "address": "0xe10b03b4a68c8e0a57a8e2ef51ccca7214b7e88a",
+      "creationTransaction": "0x3b7f1a9aefe712fe3679fea8cf124c70dd8dfc1258eb0439d1d5cab1fd084d3d",
+      "purpose": "TEAM_FOUNDERS_RESERVE_SAFE"
+    },
+    {
+      "address": "0x7a4d1cc66c9d5c65708d0be3e3504520682a6964",
+      "creationTransaction": "0x20dc1cb4edf161b3ba00ee11a4d3cd40800db4df7a46b97efc50f290b9ac28d6",
+      "purpose": "MARKETING_OPERATIONS_SAFE"
+    },
+    {
+      "address": "0x877568a67b97d5aa637e210d56c258ac82413b37",
+      "creationTransaction": "0x774971b928779c5d5358f97a78c72f848da2d4e287a950f7cb27edb3faf2a8ec",
+      "purpose": "MARKETING_MILESTONE_RESERVE_SAFE"
+    },
+    {
+      "address": "0xba71f0f781292a2de4ba4e1215d7109a014de19b",
+      "creationTransaction": "0xc537a8c0dab6baeab17bc55206013e5fd1536dfce810d3b95a8763393c171fbf",
+      "purpose": "ECOSYSTEM_RESERVE_SAFE"
+    },
+    {
+      "address": "0x902fb9c0583abee5ebee9a3db7ec71b45eb08c26",
+      "creationTransaction": "0xa4f236ac0d85b28b2bb8fdd9d82f90b4e219df6a5f8bd6d47dcb8936ca0018e3",
+      "purpose": "LIQUIDITY_RESERVE_SAFE"
+    }
+  ],
+  "schemaVersion": "1.0",
+  "sepoliaRehearsalOnly": false,
+  "singleton": "0x41675C099F32341bf84BFc5382aF534df5C7461a",
+  "singletonRuntimeCodeHash": "0x1fe2df852ba3299d6534ef416eefa406e56ced995bca886ab7a553e6d0c5e1c4",
+  "sourceCommit": "83458b327b27fb8255820a380aab364ac2300145",
+  "threshold": 2
+}

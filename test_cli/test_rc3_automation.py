@@ -79,6 +79,31 @@ class RC3AutomationTest(unittest.TestCase):
             "createdAt": "2026-08-03T00:00:00+00:00",
         }
 
+    def mainnet_governance(self):
+        return {
+            "network": "mainnet",
+            "chainId": rc3.MAINNET_CHAIN_ID,
+            "mainnetProduction": True,
+            "safeVersion": rc3.SAFE_VERSION,
+            "safeSaltBase": 3000000,
+            "owners": [
+                {"accountName": name, "address": ADDR[index + 3]}
+                for index, name in enumerate(rc3.MAINNET_OWNER_ACCOUNT_NAMES)
+            ],
+            "threshold": 2,
+            "safePurposes": list(rc3.SAFE_PURPOSES),
+            "safeInfrastructure": {
+                "singleton": ADDR[0],
+                "proxyFactory": ADDR[1],
+                "multiSend": ADDR[2],
+                "singletonRuntimeCodeHash": HASH,
+                "proxyFactoryRuntimeCodeHash": HASH,
+                "multiSendRuntimeCodeHash": HASH,
+            },
+            "timelockMinimumDelaySeconds": 172800,
+            "ratified": False,
+        }
+
     def safe_package(self):
         return {
             "version": "1.0",
@@ -127,6 +152,29 @@ class RC3AutomationTest(unittest.TestCase):
             rc3.validate_public_accounts_manifest(self.accounts_manifest(), "mainnet")
         with mock.patch.dict(os.environ, {}, clear=True), self.assertRaises(rc3.RC3Error):
             rc3.network_chain_id("anvil-rc3a")
+
+    def test_mainnet_safe_planning_accepts_production_governance(self):
+        governance = self.mainnet_governance()
+        self.assertEqual(rc3.network_chain_id("mainnet"), 1)
+        validated = rc3.validate_governance(governance, "mainnet", require_addresses=True)
+        self.assertEqual([item["accountName"] for item in validated["owners"]], list(rc3.MAINNET_OWNER_ACCOUNT_NAMES))
+        governance["owners"][0]["accountName"] = "bini-test-signer-1"
+        with self.assertRaises(rc3.RC3Error):
+            rc3.validate_governance(governance, "mainnet", require_addresses=True)
+
+    def test_mainnet_safe_broadcast_requires_explicit_guards(self):
+        with mock.patch.dict(os.environ, {}, clear=True), self.assertRaises(rc3.RC3Error):
+            rc3.ensure_write_network("mainnet", "BROADCAST", allow_mainnet_safe_deploy=True)
+        environment = {
+            "EXECUTION_MODE": "BROADCAST",
+            "EXPECTED_CHAIN_ID": "1",
+            "CONFIRM_MAINNET": "yes",
+            "CONFIRM_MAINNET_SAFE_DEPLOY": "yes",
+        }
+        with mock.patch.dict(os.environ, environment, clear=True):
+            rc3.ensure_write_network("mainnet", "BROADCAST", allow_mainnet_safe_deploy=True)
+        with mock.patch.dict(os.environ, environment, clear=True), self.assertRaises(rc3.RC3Error):
+            rc3.ensure_write_network("mainnet", "BROADCAST")
 
     def test_missing_signer_funding_is_detected(self):
         manifest = self.write_json("accounts.json", self.accounts_manifest())

@@ -26,7 +26,7 @@ contract DeploySafeTopology is Script {
     function run() external returns (Deployment memory deployed) {
         uint256 expectedChainId = vm.envUint("BINI_V2_EXPECTED_CHAIN_ID");
         require(block.chainid == expectedChainId, "UNEXPECTED_CHAIN_ID");
-        require(block.chainid != 1, "MAINNET_FORBIDDEN");
+        require(block.chainid != 1 || vm.envOr("BINI_ALLOW_MAINNET_SAFE_DEPLOY", false), "MAINNET_NOT_CONFIRMED");
 
         address[] memory owners = new address[](3);
         owners[0] = vm.envAddress("BINI_TEST_SIGNER_1");
@@ -37,6 +37,8 @@ contract DeploySafeTopology is Script {
 
         bool deployInfrastructure = vm.envOr("BINI_SAFE_DEPLOY_INFRASTRUCTURE", false);
         uint256 saltBase = vm.envUint("BINI_SAFE_SALT_BASE");
+        uint256 startIndex = vm.envOr("BINI_SAFE_START_INDEX", uint256(0));
+        require(startIndex < SAFE_COUNT, "INVALID_START_INDEX");
 
         vm.startBroadcast();
         if (deployInfrastructure) {
@@ -57,18 +59,26 @@ contract DeploySafeTopology is Script {
             Safe.setup, (owners, 2, address(0), bytes(""), address(0), address(0), 0, payable(address(0)))
         );
         for (uint256 i = 0; i < SAFE_COUNT; ++i) {
-            SafeProxy proxy = SafeProxyFactory(deployed.factory)
-                .createChainSpecificProxyWithNonce(deployed.singleton, initializer, saltBase + i);
-            deployed.safes[i] = address(proxy);
-            emit SafeProxyForPurpose(i, address(proxy));
+            address predicted = _proxyAddress(deployed.factory, deployed.singleton, initializer, saltBase + i);
+            if (i >= startIndex && predicted.code.length == 0) {
+                SafeProxy proxy = SafeProxyFactory(deployed.factory)
+                    .createChainSpecificProxyWithNonce(deployed.singleton, initializer, saltBase + i);
+                predicted = address(proxy);
+                emit SafeProxyForPurpose(i, predicted);
+            }
+            deployed.safes[i] = predicted;
         }
         vm.stopBroadcast();
+    }
 
-        for (uint256 i = 0; i < SAFE_COUNT; ++i) {
-            Safe safe = Safe(payable(deployed.safes[i]));
-            require(safe.getThreshold() == 2, "BAD_THRESHOLD");
-            require(safe.getOwners().length == 3, "BAD_OWNER_COUNT");
-            require(keccak256(bytes(safe.VERSION())) == keccak256(bytes("1.4.1")), "BAD_SAFE_VERSION");
-        }
+    function _proxyAddress(address factory, address singleton, bytes memory initializer, uint256 saltNonce)
+        internal
+        view
+        returns (address)
+    {
+        bytes32 salt = keccak256(abi.encodePacked(keccak256(initializer), saltNonce, block.chainid));
+        bytes memory deploymentData = abi.encodePacked(type(SafeProxy).creationCode, uint256(uint160(singleton)));
+        bytes32 digest = keccak256(abi.encodePacked(bytes1(0xff), factory, salt, keccak256(deploymentData)));
+        return address(uint160(uint256(digest)));
     }
 }

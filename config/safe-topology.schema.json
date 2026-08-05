@@ -6,7 +6,7 @@
   "required": ["schemaVersion", "network", "chainId", "sepoliaRehearsalOnly", "safeVersion", "singleton", "proxyFactory", "multiSend", "singletonRuntimeCodeHash", "proxyFactoryRuntimeCodeHash", "multiSendRuntimeCodeHash", "safeProxyRuntimeCodeHash", "owners", "threshold", "safes", "deploymentBlockStart", "deploymentBlockEnd", "broadcastReceipt", "sourceCommit", "createdAt"],
   "properties": {
     "schemaVersion": {"const": "1.0"}, "network": {"type": "string"}, "chainId": {"type": "integer"},
-    "sepoliaRehearsalOnly": {"const": true}, "safeVersion": {"const": "1.4.1"},
+    "sepoliaRehearsalOnly": {"type": "boolean"}, "mainnetProduction": {"type": "boolean"}, "safeVersion": {"const": "1.4.1"},
     "singleton": {"$ref": "#/$defs/address"}, "proxyFactory": {"$ref": "#/$defs/address"}, "multiSend": {"$ref": "#/$defs/address"},
     "singletonRuntimeCodeHash": {"$ref": "#/$defs/hash"}, "proxyFactoryRuntimeCodeHash": {"$ref": "#/$defs/hash"},
     "multiSendRuntimeCodeHash": {"$ref": "#/$defs/hash"}, "safeProxyRuntimeCodeHash": {"$ref": "#/$defs/hash"},

@@ -1,0 +1,43 @@
+{
+  "status": "OWNER_RATIFICATION_REQUIRED",
+  "network": "mainnet",
+  "chainId": 1,
+  "mainnetProduction": true,
+  "safeVersion": "1.4.1",
+  "safeSaltBase": 3000000,
+  "owners": [
+    {"accountName": "bini-mainnet-deployer", "address": "0xa6943955b5c13990dF9481722E71B5ed1EAe1679"},
+    {"accountName": "bini-mainnet-owner-2", "address": "0x0000000000000000000000000000000000001002"},
+    {"accountName": "bini-mainnet-owner-3", "address": "0x0000000000000000000000000000000000001003"}
+  ],
+  "threshold": 2,
+  "safePurposes": [
+    "GOVERNANCE_SAFE",
+    "SECURITY_SAFE",
+    "GENESIS_DISTRIBUTION_SAFE",
+    "REWARDS_Y1_SAFE",
+    "REWARDS_Y2_RESERVE_SAFE",
+    "REWARDS_Y3_RESERVE_SAFE",
+    "REWARDS_Y4_RESERVE_SAFE",
+    "TEAM_FOUNDERS_RESERVE_SAFE",
+    "MARKETING_OPERATIONS_SAFE",
+    "MARKETING_MILESTONE_RESERVE_SAFE",
+    "ECOSYSTEM_RESERVE_SAFE",
+    "LIQUIDITY_RESERVE_SAFE"
+  ],
+  "safeInfrastructure": {
+    "singleton": "0x41675C099F32341bf84BFc5382aF534df5C7461a",
+    "proxyFactory": "0x4e1DCf7AD4e460CfD30791CCC4F9c8a4f820ec67",
+    "multiSend": "0x38869bf66a61cF6bDB996A6aE40D5853Fd43B526",
+    "singletonRuntimeCodeHash": "0x1fe2df852ba3299d6534ef416eefa406e56ced995bca886ab7a553e6d0c5e1c4",
+    "proxyFactoryRuntimeCodeHash": "0x50c3cdc4074750a7a974204a716c999edd37482f907608d960b2b025ee0b3317",
+    "multiSendRuntimeCodeHash": "0x0e4f7fc66550a322d1e7688e181b75e217e662a4f3f4d6a29b22bc61217c4b77"
+  },
+  "timelockMinimumDelaySeconds": 172800,
+  "ratified": false,
+  "missingInputs": [
+    "replace owner placeholder addresses with encrypted-keystore public addresses",
+    "owner approval for 2-of-3 signer set",
+    "explicit owner authorization before any mainnet Safe broadcast"
+  ]
+}

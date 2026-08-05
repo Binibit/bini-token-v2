@@ -26,6 +26,7 @@ from typing import Any, Iterable
 ROOT = Path(__file__).resolve().parents[1]
 SEPOLIA_CHAIN_ID = 11_155_111
 LOCAL_CHAIN_ID = 31_337
+MAINNET_CHAIN_ID = 1
 ZERO_ADDRESS = "0x" + "0" * 40
 ZERO_HASH = "0x" + "0" * 64
 SENTINEL_MODULES = "0x0000000000000000000000000000000000000001"
@@ -47,6 +48,7 @@ SAFE_PURPOSES = (
     "LIQUIDITY_RESERVE_SAFE",
 )
 TEST_ACCOUNT_NAMES = ("bini-test-signer-1", "bini-test-signer-2", "bini-test-signer-3")
+MAINNET_OWNER_ACCOUNT_NAMES = ("bini-mainnet-deployer", "bini-mainnet-owner-2", "bini-mainnet-owner-3")
 SEPOLIA_DEPLOYER_ACCOUNT_NAME = "bini-sepolia-deployer"
 ALL_TEST_ACCOUNT_NAMES = (*TEST_ACCOUNT_NAMES, SEPOLIA_DEPLOYER_ACCOUNT_NAME)
 TEST_ACCOUNT_METADATA = {
@@ -233,15 +235,22 @@ def is_local_network(network: str) -> bool:
 
 
 def network_chain_id(network: str) -> int:
+    if network == "mainnet":
+        return MAINNET_CHAIN_ID
     if network == "sepolia":
         return SEPOLIA_CHAIN_ID
     if is_local_network(network) and os.environ.get("BINI_RC3A_LOCAL_REHEARSAL") == "1":
         return LOCAL_CHAIN_ID
-    raise RC3Error("RC3 automation is Sepolia-only; local Anvil requires BINI_RC3A_LOCAL_REHEARSAL=1")
+    raise RC3Error("unsupported network; local Anvil requires BINI_RC3A_LOCAL_REHEARSAL=1")
 
 
 def rpc_url(network: str) -> str:
-    env_name = "SEPOLIA_RPC_URL" if network == "sepolia" else "ANVIL_RPC_URL"
+    if network == "mainnet":
+        env_name = "MAINNET_RPC_URL"
+    elif network == "sepolia":
+        env_name = "SEPOLIA_RPC_URL"
+    else:
+        env_name = "ANVIL_RPC_URL"
     value = os.environ.get(env_name, "")
     if not value:
         raise RC3Error(f"missing RPC environment variable: {env_name}")
@@ -252,7 +261,13 @@ def rpc_url(network: str) -> str:
     return value
 
 
-def ensure_write_network(network: str, selected_mode: str, *, safe_owned: bool = False) -> None:
+def ensure_write_network(
+    network: str,
+    selected_mode: str,
+    *,
+    safe_owned: bool = False,
+    allow_mainnet_safe_deploy: bool = False,
+) -> None:
     network_chain_id(network)
     if selected_mode in {"PLAN", "SIMULATE", "VERIFY", "SAFE_PROPOSAL"}:
         return
@@ -260,6 +275,16 @@ def ensure_write_network(network: str, selected_mode: str, *, safe_owned: bool =
         raise RC3Error("Safe-owned actions require SAFE_PROPOSAL or SAFE_EXECUTE")
     if not safe_owned and selected_mode == "SAFE_EXECUTE":
         raise RC3Error("deployer-owned infrastructure cannot use SAFE_EXECUTE")
+    if selected_mode == "BROADCAST" and network == "mainnet" and allow_mainnet_safe_deploy:
+        if os.environ.get("EXECUTION_MODE") != "BROADCAST":
+            raise RC3Error("mainnet Safe deployment requires EXECUTION_MODE=BROADCAST")
+        if os.environ.get("EXPECTED_CHAIN_ID") != "1":
+            raise RC3Error("mainnet Safe deployment requires EXPECTED_CHAIN_ID=1")
+        if os.environ.get("CONFIRM_MAINNET") != "yes":
+            raise RC3Error("mainnet Safe deployment requires CONFIRM_MAINNET=yes")
+        if os.environ.get("CONFIRM_MAINNET_SAFE_DEPLOY") != "yes":
+            raise RC3Error("mainnet Safe deployment requires CONFIRM_MAINNET_SAFE_DEPLOY=yes")
+        return
     if selected_mode == "BROADCAST" and network not in {"sepolia", "anvil", "anvil-rc3a", "anvil-release"}:
         raise RC3Error("broadcast is disabled outside Sepolia and the explicit local rehearsal")
 
@@ -330,20 +355,27 @@ def governance_path(args: argparse.Namespace) -> Path:
     return resolved_path(getattr(args, "governance", "config/governance.sepolia.json"))
 
 
+def governance_owner_account_names(network: str) -> tuple[str, str, str]:
+    return MAINNET_OWNER_ACCOUNT_NAMES if network == "mainnet" else TEST_ACCOUNT_NAMES
+
+
 def validate_governance(document: dict[str, Any], network: str, *, require_addresses: bool) -> dict[str, Any]:
     if document.get("network") != network or strict_int(document.get("chainId"), "governance.chainId") != network_chain_id(network):
         raise RC3Error("governance network/chain mismatch")
     if document.get("sepoliaRehearsalOnly") is not True and network == "sepolia":
         raise RC3Error("governance must declare sepoliaRehearsalOnly=true")
+    if document.get("mainnetProduction") is not True and network == "mainnet":
+        raise RC3Error("mainnet governance must declare mainnetProduction=true")
     owners = document.get("owners")
     if not isinstance(owners, list) or len(owners) != 3:
         raise RC3Error("governance owners must contain exactly three entries")
+    expected_owner_names = governance_owner_account_names(network)
     addresses: list[str] = []
     for index, owner in enumerate(owners):
         if not isinstance(owner, dict):
             raise RC3Error(f"governance owner {index} must be an object")
         require_exact_fields(owner, {"accountName", "address"}, f"governance owner {index}", {"accountName", "address"})
-        if owner["accountName"] != TEST_ACCOUNT_NAMES[index]:
+        if owner["accountName"] != expected_owner_names[index]:
             raise RC3Error("governance account names are not canonical")
         if require_addresses:
             addresses.append(require_address(owner["address"], f"governance owner {index}"))
@@ -360,9 +392,9 @@ def validate_governance(document: dict[str, Any], network: str, *, require_addre
     if delay <= 0:
         raise RC3Error("Timelock delay must be positive")
     infrastructure = document.get("safeInfrastructure")
-    if network == "sepolia" and require_addresses:
+    if network in {"sepolia", "mainnet"} and require_addresses:
         if not isinstance(infrastructure, dict):
-            raise RC3Error("Sepolia governance requires pinned Safe infrastructure")
+            raise RC3Error(f"{network} governance requires pinned Safe infrastructure")
         require_exact_fields(
             infrastructure,
             {
@@ -614,12 +646,81 @@ def proxy_addresses_from_receipts(receipts: list[dict[str, Any]]) -> list[str]:
     return proxies
 
 
+def proxy_addresses_from_returns(document: dict[str, Any]) -> list[str]:
+    value = document.get("returns", {}).get("deployed", {}).get("value")
+    if not isinstance(value, str):
+        return []
+    matches = re.findall(r"0x[0-9a-fA-F]{40}", value)
+    if len(matches) < 15:
+        return []
+    proxies = [require_address(item, "returned Safe proxy") for item in matches[-12:]]
+    if len({item.lower() for item in proxies}) != 12:
+        raise RC3Error("returned Safe proxy addresses are not distinct")
+    return proxies
+
+
+def transaction_proxy_address(transaction: dict[str, Any]) -> str | None:
+    for item in transaction.get("additionalContracts", []) if isinstance(transaction.get("additionalContracts"), list) else []:
+        if isinstance(item, dict) and item.get("transactionType") == "CREATE2" and isinstance(item.get("address"), str):
+            return require_address(item["address"], "additional Safe proxy")
+    return None
+
+
+def confirmed_transaction_receipt(rpc: str, tx_hash: str) -> dict[str, Any] | None:
+    receipt = run_json(["cast", "rpc", "eth_getTransactionReceipt", require_hash(tx_hash, "transaction hash"), "--rpc-url", rpc], "transaction receipt")
+    if receipt is None:
+        return None
+    if not isinstance(receipt, dict):
+        raise RC3Error("transaction receipt must be an object")
+    if str(receipt.get("status", "")).lower() != "0x1":
+        raise RC3Error(f"Safe creation transaction failed: {tx_hash}")
+    return receipt
+
+
+def safe_creation_evidence(rpc: str, proxies: list[str], receipt_path: Path) -> tuple[list[str], list[int]]:
+    by_proxy = {proxy.lower(): None for proxy in proxies}
+    block_numbers: list[int] = []
+    candidates = sorted((ROOT / "broadcast" / "DeploySafeTopology.s.sol" / receipt_path.parent.name).glob("*.json"))
+    for path in candidates:
+        try:
+            document = load_json(path)
+        except RC3Error:
+            continue
+        for transaction in document.get("transactions", []) if isinstance(document.get("transactions"), list) else []:
+            if not isinstance(transaction, dict) or not isinstance(transaction.get("hash"), str):
+                continue
+            proxy = transaction_proxy_address(transaction)
+            if proxy is None or proxy.lower() not in by_proxy or by_proxy[proxy.lower()] is not None:
+                continue
+            receipt = confirmed_transaction_receipt(rpc, transaction["hash"])
+            if receipt is None:
+                continue
+            by_proxy[proxy.lower()] = require_hash(transaction["hash"], "creation transaction")
+            block_numbers.append(strict_int(receipt["blockNumber"], "creation block"))
+    missing = [proxy for proxy in proxies if by_proxy[proxy.lower()] is None]
+    if missing:
+        raise RC3Error(f"missing confirmed Safe creation transactions: {', '.join(missing)}")
+    return [str(by_proxy[proxy.lower()]) for proxy in proxies], block_numbers
+
+
 def command_safes_deploy(args: argparse.Namespace) -> None:
     selected_mode = mode(args)
     if selected_mode not in {"PLAN", "SIMULATE", "BROADCAST"}:
         raise RC3Error("safes deploy supports PLAN, SIMULATE or BROADCAST")
-    ensure_write_network(args.network, selected_mode)
+    ensure_write_network(args.network, selected_mode, allow_mainnet_safe_deploy=True)
     governance = validate_governance(load_json(governance_path(args)), args.network, require_addresses=True)
+    if args.network == "mainnet" and selected_mode == "BROADCAST" and governance.get("ratified") is not True:
+        raise RC3Error("mainnet Safe deployment requires ratified=true in the governance config")
+    if args.network == "mainnet" and selected_mode == "BROADCAST":
+        deployer_account = os.environ.get("DEPLOYER_ACCOUNT")
+        if not deployer_account:
+            raise RC3Error("mainnet Safe deployment requires DEPLOYER_ACCOUNT encrypted keystore")
+        deployer_address = require_address(os.environ.get("DEPLOYER_ADDRESS"), "DEPLOYER_ADDRESS")
+        signer_address = signing_account_address(deployer_account)
+        if signer_address.lower() != deployer_address.lower():
+            raise RC3Error("DEPLOYER_ADDRESS does not match the encrypted deployer keystore")
+        if deployer_address.lower() != governance["owners"][0]["address"].lower():
+            raise RC3Error("mainnet Safe deployer must be governance owner 0")
     if selected_mode == "PLAN":
         command_safes_plan(args)
         return
@@ -641,6 +742,10 @@ def command_safes_deploy(args: argparse.Namespace) -> None:
             actual_hash = code_hash(infrastructure[address_key], rpc)
             if actual_hash.lower() != infrastructure[hash_key].lower():
                 raise RC3Error(f"pinned Safe infrastructure hash mismatch: {address_key}")
+    previous_receipt = ROOT / "broadcast" / "DeploySafeTopology.s.sol" / str(network_chain_id(args.network)) / "run-latest.json"
+    if selected_mode == "BROADCAST" and previous_receipt.exists():
+        backup = previous_receipt.with_name(f"run-before-resume-{now_utc().replace(':', '').replace('+', 'Z')}.json")
+        shutil.copy2(previous_receipt, backup)
     env = os.environ.copy()
     env.update(
         {
@@ -650,6 +755,7 @@ def command_safes_deploy(args: argparse.Namespace) -> None:
             "BINI_TEST_SIGNER_3": governance["owners"][2]["address"],
             "BINI_SAFE_DEPLOY_INFRASTRUCTURE": "true" if deploy_infrastructure else "false",
             "BINI_SAFE_SALT_BASE": str(strict_int(governance.get("safeSaltBase", 1), "safeSaltBase")),
+            "BINI_ALLOW_MAINNET_SAFE_DEPLOY": "true" if args.network == "mainnet" and selected_mode in {"SIMULATE", "BROADCAST"} else "false",
         }
     )
     if not deploy_infrastructure:
@@ -668,7 +774,11 @@ def command_safes_deploy(args: argparse.Namespace) -> None:
         print(versioned_artifact(args.network, "infrastructure", "safes-simulation", value))
         return
     assert receipt_path is not None
+    run_document = load_json(receipt_path)
     transactions, receipts = broadcast_transactions(receipt_path)
+    current_proxies = proxy_addresses_from_receipts(receipts)
+    start_index = strict_int(os.environ.get("BINI_SAFE_START_INDEX", "0"), "BINI_SAFE_START_INDEX")
+    safe_count = len(SAFE_PURPOSES)
     if deploy_infrastructure:
         singleton = deployed_contract(transactions, "Safe")
         factory = deployed_contract(transactions, "SafeProxyFactory")
@@ -677,20 +787,31 @@ def command_safes_deploy(args: argparse.Namespace) -> None:
         singleton = infrastructure["singleton"]
         factory = infrastructure["proxyFactory"]
         multi_send = infrastructure["multiSend"]
-    proxies = proxy_addresses_from_receipts(receipts)
+    proxies = current_proxies
+    if start_index > 0:
+        backup_candidates = sorted(
+            (ROOT / "broadcast" / "DeploySafeTopology.s.sol" / receipt_path.parent.name).glob("run-before-resume-*.json")
+        )
+        if backup_candidates:
+            backup_document = load_json(backup_candidates[-1])
+            backup_proxies = proxy_addresses_from_returns(backup_document)
+            if len(backup_proxies) >= start_index and len(current_proxies) == safe_count - start_index:
+                proxies = backup_proxies[:start_index] + current_proxies
+    if len(proxies) != safe_count:
+        proxies = proxy_addresses_from_returns(run_document) or proxies
     singleton_hash = code_hash(singleton, rpc_url(args.network))
     factory_hash = code_hash(factory, rpc_url(args.network))
     multisend_hash = code_hash(multi_send, rpc_url(args.network))
     proxy_hashes = {code_hash(proxy, rpc_url(args.network)).lower() for proxy in proxies}
     if len(proxy_hashes) != 1:
         raise RC3Error("Safe proxy runtime code hashes differ after deployment")
-    block_numbers = [strict_int(item["blockNumber"], "receipt block") for item in receipts]
-    tx_hashes = [item.get("transactionHash") for item in receipts if isinstance(item.get("transactionHash"), str)]
+    tx_hashes, block_numbers = safe_creation_evidence(rpc_url(args.network), proxies, receipt_path)
     manifest = {
         "schemaVersion": "1.0",
         "network": args.network,
         "chainId": network_chain_id(args.network),
-        "sepoliaRehearsalOnly": True,
+        "sepoliaRehearsalOnly": args.network == "sepolia",
+        "mainnetProduction": args.network == "mainnet",
         "safeVersion": SAFE_VERSION,
         "singleton": singleton,
         "proxyFactory": factory,
@@ -737,7 +858,7 @@ def validate_safes_manifest(manifest: dict[str, Any], network: str) -> None:
             "schemaVersion", "network", "chainId", "sepoliaRehearsalOnly", "safeVersion", "singleton",
             "proxyFactory", "multiSend", "singletonRuntimeCodeHash", "proxyFactoryRuntimeCodeHash",
             "multiSendRuntimeCodeHash", "safeProxyRuntimeCodeHash", "owners", "threshold", "safes", "deploymentBlockStart",
-            "deploymentBlockEnd", "broadcastReceipt", "sourceCommit", "createdAt",
+            "deploymentBlockEnd", "broadcastReceipt", "sourceCommit", "createdAt", "mainnetProduction",
         },
         "Safe topology manifest",
         {
@@ -748,6 +869,10 @@ def validate_safes_manifest(manifest: dict[str, Any], network: str) -> None:
     )
     if manifest["network"] != network or strict_int(manifest["chainId"], "manifest.chainId") != network_chain_id(network):
         raise RC3Error("Safe manifest network/chain mismatch")
+    if network == "sepolia" and manifest.get("sepoliaRehearsalOnly") is not True:
+        raise RC3Error("Sepolia Safe manifest must declare sepoliaRehearsalOnly=true")
+    if network == "mainnet" and (manifest.get("mainnetProduction") is not True or manifest.get("sepoliaRehearsalOnly") is not False):
+        raise RC3Error("Mainnet Safe manifest must declare mainnetProduction=true and sepoliaRehearsalOnly=false")
     require_address(manifest["singleton"], "manifest.singleton")
     require_address(manifest["proxyFactory"], "manifest.proxyFactory")
     require_address(manifest["multiSend"], "manifest.multiSend")
