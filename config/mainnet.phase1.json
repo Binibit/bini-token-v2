@@ -9,7 +9,7 @@
   "expectedGitCommit": "SET_VIA_EXPECTED_GIT_COMMIT_ENV",
   "illustrativeInputs": false,
   "expectedTokenCreationBytecodeHash": "0x6f048525545cc80f49c8c203f65d605beae18a4b0cc2d24bafaa9a57efebe872",
-  "minDeployerBalanceWei": "100000000000000000",
+  "minDeployerBalanceWei": "90000000000000000",
   "timelockMinDelay": 172800,
   "adminTransferDelay": 172800,
   "safeMultiSend": "0x38869bf66a61cF6bDB996A6aE40D5853Fd43B526",
