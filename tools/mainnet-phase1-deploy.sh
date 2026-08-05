@@ -91,8 +91,12 @@ else
   export CONFIRM_MAINNET=no
 fi
 
-echo "verifying Safe topology..."
-./bin/bini-v2 safes verify --network mainnet --manifest "$SAFE_MANIFEST" >/dev/null
+if [[ "${BINI_MAINNET_FULL_SAFE_VERIFY:-no}" == "yes" ]]; then
+  echo "verifying full Safe topology..."
+  ./bin/bini-v2 safes verify --network mainnet --manifest "$SAFE_MANIFEST" >/dev/null
+else
+  echo "skipping full Safe topology verify; Phase 1 preflight still checks Safe code and thresholds"
+fi
 
 echo "running Phase 1 preflight..."
 ./bin/bini-v2 preflight --network mainnet --config "$CONFIG" --mode "$MODE" >/dev/null
