@@ -38,19 +38,23 @@ class V1HolderCandidateTableTest(unittest.TestCase):
                 "CUSTODIAL_EXCHANGE_DEPOSIT": 3,
                 "DEX_INFRASTRUCTURE": 1,
                 "EIP7702_DELEGATED_ACCOUNT": 6,
-                "EOA_CANDIDATE": 480,
+                "EOA_CANDIDATE": 478,
+                "OWNER_APPROVED_DIRECT_PAYOUT": 4,
+                "POOL_MANAGER_LINKED_EOA_EXCLUDED": 1,
+                "POOL_MANAGER_LINKED_EOA_HELD": 1,
                 "SMART_CONTRACT": 2,
-                "TOP5_OWNER_CLASSIFICATION_REQUIRED": 5,
+                "TOP5_OWNER_CLASSIFICATION_REQUIRED": 1,
             },
         )
 
-    def test_default_draft_is_26_recipients_in_20_plus_6_batches(self):
+    def test_default_draft_is_28_recipients_in_20_plus_8_batches(self):
         draft = [record for record in self.result["records"] if record["draftThresholdEligible"]]
-        self.assertEqual(self.result["draftScenario"]["recipientCount"], 26)
-        self.assertEqual(self.result["draftScenario"]["totalV1RawAmount"], "10770323813620009096")
-        self.assertEqual(self.result["draftScenario"]["totalV2RawAmount"], "10770323813620009096000000")
-        self.assertEqual([sum(record["draftBatch"] == batch for record in draft) for batch in ("1", "2")], [20, 6])
-        self.assertTrue(all(record["holderType"] == "EOA_CANDIDATE" for record in draft))
+        self.assertEqual(self.result["draftScenario"]["recipientCount"], 28)
+        self.assertEqual(self.result["draftScenario"]["totalV1RawAmount"], "115405713014034712919")
+        self.assertEqual(self.result["draftScenario"]["totalV2RawAmount"], "115405713014034712919000000")
+        self.assertEqual([sum(record["draftBatch"] == batch for record in draft) for batch in ("1", "2")], [20, 8])
+        self.assertEqual({record["rank"] for record in draft if record["holderType"] == "OWNER_APPROVED_DIRECT_PAYOUT"}, {2, 3, 4, 5})
+        self.assertFalse(any(record["rank"] in {1, 12, 17, 24} for record in draft))
 
     def test_conversion_is_exact_for_every_holder(self):
         for record in self.result["records"]:

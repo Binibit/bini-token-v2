@@ -1,0 +1,52 @@
+{
+  "schemaVersion": "1.0",
+  "network": "mainnet",
+  "chainId": 1,
+  "v1Token": "0x445d03f499f1c150615957bb87588fb465fc91cc",
+  "snapshotBlock": 25680981,
+  "scanFromBlock": 24228309,
+  "scanToBlock": 25680981,
+  "method": "eth_getLogs Transfer(address,address,uint256), filtered for PoolManager as sender or recipient",
+  "poolManager": "0x000000000004444c5dc75cb358380d2e3de08a90",
+  "poolManagerSummary": {
+    "transferLogCount": 100,
+    "totalInToPoolBini": "2712438.701296072490",
+    "totalOutFromPoolBini": "1915519.201267369669",
+    "netPoolBalanceByLogsBini": "796919.500028702821",
+    "snapshotRank12BalanceBini": "796919.500028702821",
+    "reconciliation": "MATCH"
+  },
+  "sendListIntersections": [
+    {
+      "rank": 17,
+      "address": "0x7c83a7e99f039ee9a699c3d8f04906d373f5fc36",
+      "decision": "EXCLUDE_POOL_MANAGER_TRANSFER_LINK",
+      "snapshotBalanceBini": "66402.948578945192",
+      "poolToWalletBini": "1786428.932535856167",
+      "walletToPoolBini": "1712069.744124623576",
+      "netPoolToWalletBini": "74359.188411232591",
+      "materiality": "MATERIAL",
+      "representativeTransactions": [
+        "0xde9e406451758cf888dc466b7071eee17f8771f3abc750b581f86e828b2ca56f",
+        "0x473e5440bf3960981ca8514f450624770af6c3fe18c1c9778b9928272d976aca",
+        "0x6f1c2c1f743589d804abfe44acb1cf7e11b2caa748b1abec248d11b934fc9cd3"
+      ]
+    },
+    {
+      "rank": 24,
+      "address": "0x5192f343e7d494d65d50c5c75ec185bf8ae26f85",
+      "decision": "HOLD_POOL_MANAGER_DUST_LINK",
+      "snapshotBalanceBini": "3818.957837226085",
+      "poolToWalletBini": "0.040257357296",
+      "walletToPoolBini": "0.042892448914",
+      "netPoolToWalletBini": "-0.002635091618",
+      "materiality": "DUST",
+      "representativeTransactions": [
+        "0x00be788238822309b9050e1353b4c138cb02d9ac9fe9c0b0a6eeaab6fbfa089c",
+        "0xb450fdf410472540befb3e7e0228e4fff1a8cd739542145d28bb62b40cdc9376"
+      ]
+    }
+  ],
+  "nonIntersectingOwnerApprovedRanks": [2, 3, 4, 5],
+  "createdAt": "2026-08-04T13:45:00Z"
+}

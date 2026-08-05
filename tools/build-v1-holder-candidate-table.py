@@ -15,6 +15,19 @@ POOL_MANAGER = "0x000000000004444c5dc75cb358380d2e3de08a90"
 V1_TO_V2_SCALE = 1_000_000
 DEFAULT_DRAFT_THRESHOLD_RAW = 1_000 * 10**12
 MAX_BATCH_SIZE = 20
+OWNER_APPROVED_DIRECT_PAYOUT_RANKS = {2, 3, 4, 5}
+POOL_MANAGER_LINKED_EXCLUDED = {
+    "0x7c83a7e99f039ee9a699c3d8f04906d373f5fc36": (
+        "POOL_MANAGER_LINKED_EOA_EXCLUDED",
+        "EXCLUDE_POOL_MANAGER_TRANSFER_LINK",
+        "Direct material BINI transfer-flow link with Uniswap V4 PoolManager: Pool -> wallet 1,786,428.932535856167 BINI; wallet -> Pool 1,712,069.744124623576 BINI; net flow to wallet 74,359.188411232591 BINI; snapshot balance 66,402.948578945192 BINI. Excluded to avoid scam-pool-linked payout.",
+    ),
+    "0x5192f343e7d494d65d50c5c75ec185bf8ae26f85": (
+        "POOL_MANAGER_LINKED_EOA_HELD",
+        "HOLD_POOL_MANAGER_DUST_LINK",
+        "Direct dust BINI transfer-flow link with Uniswap V4 PoolManager: wallet -> Pool 0.042892448914 BINI; Pool -> wallet 0.040257357296 BINI. Held out to avoid scam-pool-linked payout.",
+    ),
+}
 
 
 def exact_decimal(raw: int, decimals: int) -> str:
@@ -25,7 +38,16 @@ def exact_decimal(raw: int, decimals: int) -> str:
 def classify(holder: dict[str, Any]) -> tuple[str, str, str]:
     address = holder["address"].lower()
     label = holder.get("label") or ""
-    if int(holder["rank"]) <= 5:
+    rank = int(holder["rank"])
+    if rank in OWNER_APPROVED_DIRECT_PAYOUT_RANKS:
+        return (
+            "OWNER_APPROVED_DIRECT_PAYOUT",
+            "OWNER_APPROVED_DIRECT_PAYOUT",
+            "Owner-approved rank 2-5 direct holder payout; no direct BINI transfer-flow intersection with the Uniswap V4 PoolManager was found in the 2026-08-04 audit.",
+        )
+    if address in POOL_MANAGER_LINKED_EXCLUDED:
+        return POOL_MANAGER_LINKED_EXCLUDED[address]
+    if rank <= 5:
         return (
             "TOP5_OWNER_CLASSIFICATION_REQUIRED",
             "HOLD_OWNER_DECISION_REQUIRED",
@@ -73,7 +95,7 @@ def build(snapshot: dict[str, Any], source_sha256: str, threshold_raw: int) -> d
     for holder in snapshot["holders"]:
         v1_raw = int(holder["balanceRaw"])
         holder_type, disposition, reason = classify(holder)
-        draft_eligible = holder_type == "EOA_CANDIDATE" and v1_raw >= threshold_raw
+        draft_eligible = (holder_type == "EOA_CANDIDATE" and v1_raw >= threshold_raw) or holder_type == "OWNER_APPROVED_DIRECT_PAYOUT"
         record = {
             "rank": int(holder["rank"]),
             "holderId": f"v1-mainnet-{int(holder['rank']):04d}",
@@ -93,8 +115,8 @@ def build(snapshot: dict[str, Any], source_sha256: str, threshold_raw: int) -> d
             "destinationAddress": holder["address"].lower() if draft_eligible else "",
             "addressOverride": False,
             "addressOverrideProofHash": "0x" + "0" * 64,
-            "ownerDecision": "PENDING",
-            "ownerDecisionReference": "",
+            "ownerDecision": "APPROVED" if holder_type == "OWNER_APPROVED_DIRECT_PAYOUT" else ("EXCLUDED" if holder_type.startswith("POOL_MANAGER_LINKED") else "PENDING"),
+            "ownerDecisionReference": "OWNER_CHAT_2026-08-04_RANKS_2_5_APPROVED" if holder_type == "OWNER_APPROVED_DIRECT_PAYOUT" else ("ONCHAIN_POOLMANAGER_LINK_AUDIT_2026-08-04" if holder_type.startswith("POOL_MANAGER_LINKED") else ""),
             "draftBatch": "",
             "draftIndexInBatch": "",
             "sourceAllocationId": "OWNER_SELECTION_REQUIRED",
@@ -144,7 +166,7 @@ def build(snapshot: dict[str, Any], source_sha256: str, threshold_raw: int) -> d
             "name": "USER_SUPPLIED_TOP_TABLE_BOUNDARY_GE_1000_BINI",
             "minimumV1RawAmount": str(threshold_raw),
             "minimumV1Amount": exact_decimal(threshold_raw, 12),
-            "eligibleHolderType": "EOA_CANDIDATE",
+            "eligibleHolderType": "OWNER_APPROVED_DIRECT_PAYOUT_OR_EOA_CANDIDATE",
             "recipientCount": len(draft_candidates),
             "totalV1RawAmount": str(draft_total_v1),
             "totalV1Amount": exact_decimal(draft_total_v1, 12),
@@ -174,7 +196,7 @@ def main() -> int:
     args.json_output.write_text(json.dumps(result, indent=2, sort_keys=True) + "\n", encoding="utf-8")
     fieldnames = list(result["records"][0])
     with args.csv_output.open("w", newline="", encoding="utf-8") as handle:
-        writer = csv.DictWriter(handle, fieldnames=fieldnames)
+        writer = csv.DictWriter(handle, fieldnames=fieldnames, lineterminator="\n")
         writer.writeheader()
         writer.writerows(result["records"])
     print(json.dumps({"json": str(args.json_output), "csv": str(args.csv_output), "draftScenario": result["draftScenario"]}, indent=2))
