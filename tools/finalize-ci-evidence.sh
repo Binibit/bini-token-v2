@@ -23,6 +23,7 @@ required=(
     rc3a-anvil-rehearsal.log
     rc3a/SHA256SUMS
     rc3a/evidence/RC3_EVIDENCE_MANIFEST.json
+    schema-validation.log
     slither-report.json
     slither.log
     solidity-tests.log

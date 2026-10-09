@@ -79,6 +79,9 @@ jobs:
       - name: Check release artifacts and selector policy
         run: tools/release-artifacts.sh check 2>&1 | tee "$BINI_EVIDENCE_DIR/release-artifacts.log"
 
+      - name: Enforce private artifact boundary
+        run: tools/check-private-artifact-boundary.sh
+
       - name: Run local tests
         run: forge test --no-match-path "test/fork/*" -vv 2>&1 | tee "$BINI_EVIDENCE_DIR/solidity-tests.log"
 
@@ -110,7 +113,11 @@ jobs:
           policy/*.json
 
       - name: Validate RC3 receipt schemas
-        run: python3 tools/validate-rc3-schemas.py artifacts/anvil-rc3a
+        run: |
+          python3 tools/validate-rc3-schemas.py \
+            artifacts/anvil-rc3a \
+            artifacts/mainnet/holder-distribution \
+            2>&1 | tee "$BINI_EVIDENCE_DIR/schema-validation.log"
 
       - name: Seal exact-SHA release evidence
         run: tools/finalize-ci-evidence.sh

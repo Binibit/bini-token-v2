@@ -6,6 +6,7 @@ artifacts/distributions/
 artifacts/migrations/
 artifacts/verification/
 artifacts/anvil-rc3a/
+/artifacts/mainnet/market-making-wallets-1000/
 .env
 node_modules/
 __pycache__/
