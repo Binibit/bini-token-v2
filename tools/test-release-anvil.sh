@@ -163,8 +163,10 @@ jq \
     config/sepolia.phase1.json >"$CONFIG"
 
 jq \
+    --argjson config "$(cat "$CONFIG")" \
     '.ledgerVersion = "bini-v2-anvil-phase1-v1"
-     | .illustrativeInputs = false' \
+     | .illustrativeInputs = false
+     | .allocations |= map(.recipient = $config[.recipientConfigKey])' \
     data/bini-v2-supply-ledger.json >"$LEDGER"
 
 export ANVIL_RPC_URL="$RPC_URL"
