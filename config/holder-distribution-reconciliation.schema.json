@@ -1,0 +1,224 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://binibit.com/schemas/holder-distribution-reconciliation.schema.json",
+  "title": "Receipt-complete holder distribution and separate source-outflow reconciliation",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schemaVersion", "network", "chainId", "status", "verificationMode", "verifiedAt",
+    "manifestHash", "sourceAllocationId", "sourceSafe", "tokenProxy", "manifestPath",
+    "manifestFileSha256", "executionStatePath", "distributionPayloadSha256",
+    "economicReplayFingerprint", "executionStateFileSha256", "preflightFileSha256",
+    "sourceCommit", "startingSafeNonce", "executedRecipientCount", "executedTotalRaw",
+    "executionTransactions", "firstBlock", "lastBlock", "checks", "invariantsBefore",
+    "invariantsAfter", "batches", "separateSourceOutflows", "sourceAccounting"
+  ],
+  "properties": {
+    "schemaVersion": {"const": "1.0"},
+    "network": {"enum": ["mainnet", "sepolia"]},
+    "chainId": {"enum": [1, 11155111]},
+    "status": {"const": "VERIFIED_IDEMPOTENT"},
+    "verificationMode": {
+      "enum": [
+        "READ_ONLY_ETHEREUM_MAINNET_ARCHIVE_RPC",
+        "READ_ONLY_ETHEREUM_SEPOLIA_ARCHIVE_RPC"
+      ]
+    },
+    "verifiedAt": {"type": "string", "format": "date-time"},
+    "manifestHash": {"$ref": "#/$defs/sha256"},
+    "sourceAllocationId": {"type": "string", "minLength": 1},
+    "sourceSafe": {"$ref": "#/$defs/address"},
+    "tokenProxy": {"$ref": "#/$defs/address"},
+    "distributionPayloadSha256": {"$ref": "#/$defs/sha256"},
+    "economicReplayFingerprint": {"$ref": "#/$defs/economicReplayFingerprint"},
+    "manifestPath": {"$ref": "#/$defs/path"},
+    "manifestFileSha256": {"$ref": "#/$defs/sha256"},
+    "executionStatePath": {"$ref": "#/$defs/path"},
+    "executionStateFileSha256": {"$ref": "#/$defs/sha256"},
+    "preflightFileSha256": {"$ref": "#/$defs/sha256"},
+    "sourceCommit": {"type": "string", "pattern": "^[0-9a-f]{40}$"},
+    "startingSafeNonce": {"type": "integer", "minimum": 0},
+    "executedRecipientCount": {"type": "integer", "minimum": 1},
+    "executedTotalRaw": {"$ref": "#/$defs/uint"},
+    "executionTransactions": {
+      "type": "array", "minItems": 1, "uniqueItems": true,
+      "items": {"$ref": "#/$defs/hash"}
+    },
+    "firstBlock": {"type": "integer", "minimum": 1},
+    "lastBlock": {"type": "integer", "minimum": 1},
+    "checks": {
+      "const": [
+        "FROZEN_MANIFEST_AND_PREFLIGHT_DIGESTS",
+        "FROZEN_PACKAGE_FILE_AND_CANONICAL_DIGESTS",
+        "SOURCE_COMMIT_AND_NONCE_RANGE",
+        "PUBLIC_SAFE_SERVICE_AND_RPC_EVIDENCE_DIGESTS",
+        "SAFE_TX_HASH_AND_EXECUTION_SUCCESS",
+        "OUTER_EXECUTOR_TARGET_OPERATION_AND_RUNTIME_HASH",
+        "EXACT_TRANSFER_EVENTS_AND_BALANCE_DELTAS",
+        "TOKEN_SUPPLY_MARKET_PAUSE_IMPLEMENTATION_AND_ROLE_INVARIANTS",
+        "SEPARATE_SOURCE_OUTFLOWS_AND_ALLOCATION_ACCOUNTING"
+      ]
+    },
+    "invariantsBefore": {"$ref": "#/$defs/invariants"},
+    "invariantsAfter": {"$ref": "#/$defs/invariants"},
+    "batches": {"type": "array", "minItems": 1, "items": {"$ref": "#/$defs/batch"}},
+    "separateSourceOutflows": {"type": "array", "items": {"$ref": "#/$defs/sourceOutflow"}},
+    "sourceAccounting": {"$ref": "#/$defs/sourceAccounting"}
+  },
+  "$defs": {
+    "address": {"type": "string", "pattern": "^0x(?!0{40}$)[0-9a-fA-F]{40}$"},
+    "hash": {"type": "string", "pattern": "^0x[0-9a-fA-F]{64}$"},
+    "sha256": {"type": "string", "pattern": "^sha256:[0-9a-f]{64}$"},
+    "uint": {"type": "string", "pattern": "^[0-9]+$"},
+    "path": {"type": "string", "pattern": "^(?!/)(?!.*(?:^|/)\\.\\.(?:/|$)).+$"},
+    "economicReplayFingerprint": {
+      "type": "object", "additionalProperties": false,
+      "required": ["version", "sha256"],
+      "properties": {"version": {"const": "1.0"}, "sha256": {"$ref": "#/$defs/sha256"}}
+    },
+    "executor": {
+      "oneOf": [
+        {
+          "type": "object", "additionalProperties": false,
+          "required": ["kind", "address", "runtimeCodeHash", "operation"],
+          "properties": {
+            "kind": {"const": "DIRECT_CALL"}, "address": {"$ref": "#/$defs/address"},
+            "runtimeCodeHash": {"type": "null"}, "operation": {"const": 0}
+          }
+        },
+        {
+          "type": "object", "additionalProperties": false,
+          "required": ["kind", "address", "runtimeCodeHash", "operation"],
+          "properties": {
+            "kind": {"enum": ["MULTISEND", "MULTISEND_CALL_ONLY"]},
+            "address": {"$ref": "#/$defs/address"}, "runtimeCodeHash": {"$ref": "#/$defs/hash"},
+            "operation": {"const": 1}
+          }
+        }
+      ]
+    },
+    "roleBinding": {
+      "type": "object", "additionalProperties": false,
+      "required": ["role", "account", "hasRole"],
+      "properties": {
+        "role": {"$ref": "#/$defs/hash"}, "account": {"$ref": "#/$defs/address"},
+        "hasRole": {"const": "true"}
+      }
+    },
+    "roles": {
+      "type": "object", "additionalProperties": false,
+      "required": ["DEFAULT_ADMIN_ROLE", "UPGRADER_ROLE", "UNPAUSER_ROLE", "MARKET_MANAGER_ROLE", "PAUSER_ROLE"],
+      "properties": {
+        "DEFAULT_ADMIN_ROLE": {"$ref": "#/$defs/roleBinding"},
+        "UPGRADER_ROLE": {"$ref": "#/$defs/roleBinding"},
+        "UNPAUSER_ROLE": {"$ref": "#/$defs/roleBinding"},
+        "MARKET_MANAGER_ROLE": {"$ref": "#/$defs/roleBinding"},
+        "PAUSER_ROLE": {"$ref": "#/$defs/roleBinding"}
+      }
+    },
+    "invariants": {
+      "type": "object", "additionalProperties": false,
+      "required": ["totalSupplyRaw", "marketOpen", "paused", "implementationSlot", "roleBindings"],
+      "properties": {
+        "totalSupplyRaw": {"$ref": "#/$defs/uint"}, "marketOpen": {"enum": ["true", "false"]},
+        "paused": {"enum": ["true", "false"]}, "implementationSlot": {"$ref": "#/$defs/hash"},
+        "roleBindings": {"$ref": "#/$defs/roles"}
+      }
+    },
+    "receiptEvidence": {
+      "type": "object", "additionalProperties": false,
+      "required": [
+        "path", "fileSha256", "canonicalJsonSha256", "safeTxHash", "transactionHash",
+        "blockNumber", "blockHash", "safeTransactionCanonicalJsonSha256",
+        "rawTransactionCanonicalJsonSha256", "rawReceiptCanonicalJsonSha256",
+        "blockHeaderCanonicalJsonSha256"
+      ],
+      "properties": {
+        "path": {"$ref": "#/$defs/path"}, "fileSha256": {"$ref": "#/$defs/sha256"},
+        "canonicalJsonSha256": {"$ref": "#/$defs/sha256"}, "safeTxHash": {"$ref": "#/$defs/hash"},
+        "transactionHash": {"$ref": "#/$defs/hash"}, "blockNumber": {"type": "integer", "minimum": 1},
+        "blockHash": {"$ref": "#/$defs/hash"},
+        "safeTransactionCanonicalJsonSha256": {"$ref": "#/$defs/sha256"},
+        "rawTransactionCanonicalJsonSha256": {"$ref": "#/$defs/sha256"},
+        "rawReceiptCanonicalJsonSha256": {"$ref": "#/$defs/sha256"},
+        "blockHeaderCanonicalJsonSha256": {"$ref": "#/$defs/sha256"}
+      }
+    },
+    "recipientBalance": {
+      "type": "object", "additionalProperties": false,
+      "required": ["holderId", "destinationAddress", "beforeRaw", "afterRaw"],
+      "properties": {
+        "holderId": {"type": "string", "minLength": 1}, "destinationAddress": {"$ref": "#/$defs/address"},
+        "beforeRaw": {"$ref": "#/$defs/uint"}, "afterRaw": {"$ref": "#/$defs/uint"}
+      }
+    },
+    "batch": {
+      "type": "object", "additionalProperties": false,
+      "required": [
+        "batchNumber", "recordRange", "safe", "safeNonce", "safeTxHash", "signers", "threshold",
+        "executionTransactionHash", "blockNumber", "blockHash", "gasUsed", "recipientCount",
+        "batchAmountRaw", "sourceBalanceBeforeRaw", "sourceBalanceAfterRaw", "packageFileSha256",
+        "packageCanonicalJsonSha256", "plannedOuterExecutor", "executedOuterExecutor",
+        "receiptEvidence", "recipientBalances"
+      ],
+      "properties": {
+        "batchNumber": {"type": "integer", "minimum": 1},
+        "recordRange": {"type": "array", "minItems": 2, "maxItems": 2, "items": {"type": "string", "minLength": 1}},
+        "safe": {"$ref": "#/$defs/address"}, "safeNonce": {"type": "integer", "minimum": 0},
+        "safeTxHash": {"$ref": "#/$defs/hash"},
+        "signers": {"type": "array", "minItems": 1, "uniqueItems": true, "items": {"$ref": "#/$defs/address"}},
+        "threshold": {"type": "integer", "minimum": 1},
+        "executionTransactionHash": {"$ref": "#/$defs/hash"}, "blockNumber": {"type": "integer", "minimum": 1},
+        "blockHash": {"$ref": "#/$defs/hash"}, "gasUsed": {"$ref": "#/$defs/uint"},
+        "recipientCount": {"type": "integer", "minimum": 1}, "batchAmountRaw": {"$ref": "#/$defs/uint"},
+        "sourceBalanceBeforeRaw": {"$ref": "#/$defs/uint"}, "sourceBalanceAfterRaw": {"$ref": "#/$defs/uint"},
+        "packageFileSha256": {"$ref": "#/$defs/sha256"}, "packageCanonicalJsonSha256": {"$ref": "#/$defs/sha256"},
+        "plannedOuterExecutor": {"$ref": "#/$defs/executor"}, "executedOuterExecutor": {"$ref": "#/$defs/executor"},
+        "receiptEvidence": {"oneOf": [{"type": "null"}, {"$ref": "#/$defs/receiptEvidence"}]},
+        "recipientBalances": {"type": "array", "minItems": 1, "items": {"$ref": "#/$defs/recipientBalance"}}
+      }
+    },
+    "sourceOutflow": {
+      "type": "object", "additionalProperties": false,
+      "required": [
+        "outflowId", "classification", "relationshipToManifest", "sourceAllocationId", "sourceSafe",
+        "tokenProxy", "recipient", "amountRaw", "safeNonce", "safeTxHash", "signers", "threshold",
+        "executionTransactionHash", "blockNumber", "blockHash", "gasUsed", "sourceBalanceBeforeRaw",
+        "sourceBalanceAfterRaw", "recipientBalanceBeforeRaw", "recipientBalanceAfterRaw", "receiptEvidence", "reason"
+      ],
+      "properties": {
+        "outflowId": {"type": "string", "minLength": 1},
+        "classification": {"const": "SEPARATE_RECEIPTED_SOURCE_OUTFLOW"},
+        "relationshipToManifest": {"const": "OUTSIDE_CURRENT_HOLDER_MANIFEST"},
+        "sourceAllocationId": {"type": "string", "minLength": 1}, "sourceSafe": {"$ref": "#/$defs/address"},
+        "tokenProxy": {"$ref": "#/$defs/address"}, "recipient": {"$ref": "#/$defs/address"},
+        "amountRaw": {"$ref": "#/$defs/uint"}, "safeNonce": {"type": "integer", "minimum": 0},
+        "safeTxHash": {"$ref": "#/$defs/hash"},
+        "signers": {"type": "array", "minItems": 1, "uniqueItems": true, "items": {"$ref": "#/$defs/address"}},
+        "threshold": {"type": "integer", "minimum": 1}, "executionTransactionHash": {"$ref": "#/$defs/hash"},
+        "blockNumber": {"type": "integer", "minimum": 1}, "blockHash": {"$ref": "#/$defs/hash"},
+        "gasUsed": {"$ref": "#/$defs/uint"}, "sourceBalanceBeforeRaw": {"$ref": "#/$defs/uint"},
+        "sourceBalanceAfterRaw": {"$ref": "#/$defs/uint"}, "recipientBalanceBeforeRaw": {"$ref": "#/$defs/uint"},
+        "recipientBalanceAfterRaw": {"$ref": "#/$defs/uint"}, "receiptEvidence": {"$ref": "#/$defs/receiptEvidence"},
+        "reason": {"type": "string", "minLength": 1}
+      }
+    },
+    "sourceAccounting": {
+      "type": "object", "additionalProperties": false,
+      "required": [
+        "openingBalanceBlockNumber", "openingBalanceRaw", "preflightSourceBalanceRaw", "manifestOutflowRaw",
+        "separateReceiptedOutflowRaw", "totalReceiptedOutflowRaw", "closingBalanceBlockNumber",
+        "closingBalanceBlockHash", "closingBalanceRaw", "movementCount", "equation", "verified"
+      ],
+      "properties": {
+        "openingBalanceBlockNumber": {"type": "integer", "minimum": 1}, "openingBalanceRaw": {"$ref": "#/$defs/uint"},
+        "preflightSourceBalanceRaw": {"$ref": "#/$defs/uint"}, "manifestOutflowRaw": {"$ref": "#/$defs/uint"},
+        "separateReceiptedOutflowRaw": {"$ref": "#/$defs/uint"}, "totalReceiptedOutflowRaw": {"$ref": "#/$defs/uint"},
+        "closingBalanceBlockNumber": {"type": "integer", "minimum": 1}, "closingBalanceBlockHash": {"$ref": "#/$defs/hash"},
+        "closingBalanceRaw": {"$ref": "#/$defs/uint"}, "movementCount": {"type": "integer", "minimum": 1},
+        "equation": {"const": "openingBalanceRaw - totalReceiptedOutflowRaw = closingBalanceRaw"},
+        "verified": {"const": true}
+      }
+    }
+  }
+}

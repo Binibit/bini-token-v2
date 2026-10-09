@@ -1,0 +1,178 @@
+{
+  "chainId": 1,
+  "currentManifestHash": "sha256:bbe11886c86dc0f35231dc75aa41369302cf129f8c5c021c18249f13e0bd5c90",
+  "manifests": [
+    {
+      "distributionPayloadSha256": "sha256:8d8231fef6bbc8a639ebcaecca783093e3d2498046aee8e079cf54b1a4777a62",
+      "economicReplayFingerprint": {
+        "sha256": "sha256:103925f1b46a7bf642f357117046ef486639507b4538e9b4cbc1c3b692a8d257",
+        "version": "1.0"
+      },
+      "manifestFileSha256": "sha256:a88eee115ff04c8660b5e7504bb894e928979c93e96e9f80652a27f179767755",
+      "manifestHash": "sha256:b332ca2bd8f08f4ee0716a6db860887dd719fe6da13314a06085271a30d83427",
+      "manifestPath": "artifacts/mainnet/holder-distribution/rewards-y1-direct-holder-distribution-25680981.json",
+      "packages": [
+        {
+          "batchNumber": 1,
+          "canonicalJsonSha256": "sha256:ce8c1151a179b9b60bf0c001b7a9e09cadabd5957f46ffbaa57298ac59a164a2",
+          "executedOuterExecutor": null,
+          "execution": null,
+          "expectedSafeNonce": 0,
+          "fileSha256": "sha256:93e17ce3ed0b17c2233922b18af2919767c4c642b65838b38063780b7769f354",
+          "path": "artifacts/mainnet/holder-distribution/b332ca2bd8f0/batch-001-safe-package.json",
+          "plannedOuterExecutor": {
+            "address": "0x38869bf66a61cF6bDB996A6aE40D5853Fd43B526",
+            "kind": "MULTISEND",
+            "operation": 1,
+            "runtimeCodeHash": "0x0e4f7fc66550a322d1e7688e181b75e217e662a4f3f4d6a29b22bc61217c4b77"
+          },
+          "receiptEvidence": null
+        },
+        {
+          "batchNumber": 2,
+          "canonicalJsonSha256": "sha256:bb0659606bfc6d99fac0875f88c57e72cb1fcccdf944b4e5bcbf8f8f29b93192",
+          "executedOuterExecutor": null,
+          "execution": null,
+          "expectedSafeNonce": 1,
+          "fileSha256": "sha256:971d65683f5e3a1cfadef715bdb08c7af44f18e04dc473d3b198152c738ce0a8",
+          "path": "artifacts/mainnet/holder-distribution/b332ca2bd8f0/batch-002-safe-package.json",
+          "plannedOuterExecutor": {
+            "address": "0x38869bf66a61cF6bDB996A6aE40D5853Fd43B526",
+            "kind": "MULTISEND",
+            "operation": 1,
+            "runtimeCodeHash": "0x0e4f7fc66550a322d1e7688e181b75e217e662a4f3f4d6a29b22bc61217c4b77"
+          },
+          "receiptEvidence": null
+        }
+      ],
+      "preflight": {
+        "canonicalJsonSha256": "sha256:539c232ce0637c384b1899e41aabc52b6f106f3ea8c068ee7cb6012a500059a1",
+        "fileSha256": "sha256:66c205e30e258bc06781092c4a9e5ea79f9084b0f51bd4335b05933093e96c51",
+        "path": "artifacts/mainnet/holder-distribution/b332ca2bd8f0/preflight.json",
+        "startingSafeNonce": 0
+      },
+      "reason": "Superseded before execution by the refreshed block-25690239 holder snapshot and package set.",
+      "sourceCommit": "fbea470bb0e24edb9c3adbe161a21e270d2f47ea",
+      "state": "SUPERSEDED",
+      "supersededBy": "sha256:bbe11886c86dc0f35231dc75aa41369302cf129f8c5c021c18249f13e0bd5c90",
+      "timelock": "0xa3A7bBf07D49F66F00E298bac81A1d791E389E53"
+    },
+    {
+      "distributionPayloadSha256": "sha256:dead4ecc04a281a2751c374ff9da62ef2bc321a59706cf069abb41fbfe1134cc",
+      "economicReplayFingerprint": {
+        "sha256": "sha256:f5f5fe76a7d00f8c63fddfe847f4fad2ce31b3082112aa73e7b39c5b2778a81a",
+        "version": "1.0"
+      },
+      "manifestFileSha256": "sha256:ccfb1b64d982cdef5f7a84263e26bcbfee327d5485c71d07b175104316b1185d",
+      "manifestHash": "sha256:bbe11886c86dc0f35231dc75aa41369302cf129f8c5c021c18249f13e0bd5c90",
+      "manifestPath": "artifacts/mainnet/holder-distribution/rewards-y1-direct-holder-distribution-25690239.json",
+      "packages": [
+        {
+          "batchNumber": 1,
+          "canonicalJsonSha256": "sha256:fae4118ab5d7b9c38f56a1a5c89ef5ef42ed807902953df88b45543e67e21204",
+          "executedOuterExecutor": {
+            "address": "0x9641d764fc13c8B624c04430C7356C1C7C8102e2",
+            "kind": "MULTISEND_CALL_ONLY",
+            "operation": 1,
+            "runtimeCodeHash": "0xecd5bd14a08c5d2122379900b2f272bdf107a7e92423c10dd5fe3254386c9939"
+          },
+          "execution": {
+            "blockNumber": 25690297,
+            "blockHash": "0x7837afc62dae2424eebea722ef8e90516aae4d213b466eb5cf8fd805b079ea24",
+            "safeTxHash": "0x92143716582729a64751dd269a2dfd440b9fb8e190eb13132794131c50e2517f",
+            "transactionHash": "0xa06f2c6e85f3b406c64fbb3f39cff2b707f0d3a1cf982a9dbeb90202c0d0c0bd"
+          },
+          "expectedSafeNonce": 0,
+          "fileSha256": "sha256:bfcfa0a96c772bcaa8da039da6f4cc3867ddaf3005426b4c620040ce8cbe66d0",
+          "path": "artifacts/mainnet/holder-distribution/bbe11886c86d/batch-001-safe-package.json",
+          "plannedOuterExecutor": {
+            "address": "0x38869bf66a61cF6bDB996A6aE40D5853Fd43B526",
+            "kind": "MULTISEND",
+            "operation": 1,
+            "runtimeCodeHash": "0x0e4f7fc66550a322d1e7688e181b75e217e662a4f3f4d6a29b22bc61217c4b77"
+          },
+          "receiptEvidence": {
+            "blockHash": "0x7837afc62dae2424eebea722ef8e90516aae4d213b466eb5cf8fd805b079ea24",
+            "blockNumber": 25690297,
+            "canonicalJsonSha256": "sha256:fe86366d915e2f939a475278a1c30125721f6069d900b89daf2277b0ca3d0c3f",
+            "fileSha256": "sha256:545a7178ab5bcba885c665c8246073fa7c6c50ed742227b2351cd80f168d045f",
+            "path": "artifacts/mainnet/holder-distribution/bbe11886c86d/receipts/batch-001-public-evidence.json",
+            "safeTxHash": "0x92143716582729a64751dd269a2dfd440b9fb8e190eb13132794131c50e2517f",
+            "transactionHash": "0xa06f2c6e85f3b406c64fbb3f39cff2b707f0d3a1cf982a9dbeb90202c0d0c0bd"
+          }
+        },
+        {
+          "batchNumber": 2,
+          "canonicalJsonSha256": "sha256:962bb7b323e71b4413770446830ba8466b269fdc3ff97feca578d1a5d912d21c",
+          "executedOuterExecutor": {
+            "address": "0x9641d764fc13c8B624c04430C7356C1C7C8102e2",
+            "kind": "MULTISEND_CALL_ONLY",
+            "operation": 1,
+            "runtimeCodeHash": "0xecd5bd14a08c5d2122379900b2f272bdf107a7e92423c10dd5fe3254386c9939"
+          },
+          "execution": {
+            "blockNumber": 25690308,
+            "blockHash": "0xc8e374972fd201446b2c984fd75c62a217d09937a2b566cebb2cb283931f4b67",
+            "safeTxHash": "0xdb9b5059936853099dd5ccb23a49e168e57559d08a78ca36e58d80846eaf19bc",
+            "transactionHash": "0xf462d0a9dfc42d62a31d735d3a96a5e37ff8f073b3c468f9866a103902f6d389"
+          },
+          "expectedSafeNonce": 1,
+          "fileSha256": "sha256:ba605c7ef8bd1a86499a125f049a7de0690630e6e1285218a9f4846069478bdb",
+          "path": "artifacts/mainnet/holder-distribution/bbe11886c86d/batch-002-safe-package.json",
+          "plannedOuterExecutor": {
+            "address": "0x38869bf66a61cF6bDB996A6aE40D5853Fd43B526",
+            "kind": "MULTISEND",
+            "operation": 1,
+            "runtimeCodeHash": "0x0e4f7fc66550a322d1e7688e181b75e217e662a4f3f4d6a29b22bc61217c4b77"
+          },
+          "receiptEvidence": {
+            "blockHash": "0xc8e374972fd201446b2c984fd75c62a217d09937a2b566cebb2cb283931f4b67",
+            "blockNumber": 25690308,
+            "canonicalJsonSha256": "sha256:ad208a6df93e49a29fe14ad4c6be61969645ed0d1680b06001f83a9e62d7cd03",
+            "fileSha256": "sha256:529b71288cee5a2858ebaef44da2cef70dd96535edb2d0df80347eaea7f99a08",
+            "path": "artifacts/mainnet/holder-distribution/bbe11886c86d/receipts/batch-002-public-evidence.json",
+            "safeTxHash": "0xdb9b5059936853099dd5ccb23a49e168e57559d08a78ca36e58d80846eaf19bc",
+            "transactionHash": "0xf462d0a9dfc42d62a31d735d3a96a5e37ff8f073b3c468f9866a103902f6d389"
+          }
+        }
+      ],
+      "preflight": {
+        "canonicalJsonSha256": "sha256:6b78afe8f8c0b8fc1ed963d632e445cc28b5e26c09854b656a561cafc17a35f4",
+        "fileSha256": "sha256:b8c264f8714705697c41aa082b60edfb8ccb593c6687b31ae5c7ef4479917cb0",
+        "path": "artifacts/mainnet/holder-distribution/bbe11886c86d/preflight.json",
+        "startingSafeNonce": 0
+      },
+      "reason": "Current Rewards Y1 holder distribution; both frozen inner-call batches executed through Safe v1.4.1 MultiSendCallOnly.",
+      "sourceCommit": "e307b7940d1298b7ae1da6518448ef1c5b42356e",
+      "state": "EXECUTED",
+      "supersededBy": null,
+      "timelock": "0xa3A7bBf07D49F66F00E298bac81A1d791E389E53"
+    }
+  ],
+  "network": "mainnet",
+  "observedAt": "2026-10-09T11:03:26Z",
+  "schemaVersion": "1.0",
+  "sourceOutflows": [
+    {
+      "amountRaw": "100000000000000000000000",
+      "classification": "SEPARATE_RECEIPTED_SOURCE_OUTFLOW",
+      "outflowId": "rewards-y1-safe-nonce-002-direct-100000-bini",
+      "reason": "Separately approved and executed 100,000 BINI direct transfer; not a record in the 28-recipient holder manifest.",
+      "receiptEvidence": {
+        "blockHash": "0xd8523d2c923bd35c8d1f5f53ab425a371a3eb319a4b6ba75e8bd9dff91cf1f03",
+        "blockNumber": 25696283,
+        "canonicalJsonSha256": "sha256:93a4949980ead207403f126375a9cb39fa435a966eac42e46351bf677a6ddc94",
+        "fileSha256": "sha256:a8319a68ee75f989742fb7cf8801bcfc8754341013b62b83c1808f3441ca614c",
+        "path": "artifacts/mainnet/holder-distribution/source-outflows/rewards-y1-safe-nonce-002-direct-100000-bini-public-evidence.json",
+        "safeTxHash": "0xfdaecc9e82539aaac0732e2be409a46ee53fc79b346a4defbcd8dd531062a416",
+        "transactionHash": "0xd8ce48fc4a29aae47c5bb0e23d7a8b4ea4850bb66dc93b49b205ff1ff924c924"
+      },
+      "recipient": "0x2EE853b1cFdFb79C8Cb2502A404dDDA8b733c401",
+      "relationshipToManifest": "OUTSIDE_CURRENT_HOLDER_MANIFEST",
+      "safeNonce": 2,
+      "sourceAllocationId": "rewards-year-1",
+      "sourceSafe": "0x8ce8072a64607cd867ef560df4bddb94385b1720",
+      "tokenProxy": "0x5a76a2830859c321a50937a22fde571fbf4810f3"
+    }
+  ]
+}

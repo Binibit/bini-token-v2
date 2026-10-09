@@ -1,0 +1,439 @@
+{
+  "batches": [
+    {
+      "batchAmountRaw": "115384826933180321478000000",
+      "batchNumber": 1,
+      "blockHash": "0x7837afc62dae2424eebea722ef8e90516aae4d213b466eb5cf8fd805b079ea24",
+      "blockNumber": 25690297,
+      "executedOuterExecutor": {
+        "address": "0x9641d764fc13c8B624c04430C7356C1C7C8102e2",
+        "kind": "MULTISEND_CALL_ONLY",
+        "operation": 1,
+        "runtimeCodeHash": "0xecd5bd14a08c5d2122379900b2f272bdf107a7e92423c10dd5fe3254386c9939"
+      },
+      "executionTransactionHash": "0xa06f2c6e85f3b406c64fbb3f39cff2b707f0d3a1cf982a9dbeb90202c0d0c0bd",
+      "gasUsed": "753281",
+      "packageCanonicalJsonSha256": "sha256:fae4118ab5d7b9c38f56a1a5c89ef5ef42ed807902953df88b45543e67e21204",
+      "packageFileSha256": "sha256:bfcfa0a96c772bcaa8da039da6f4cc3867ddaf3005426b4c620040ce8cbe66d0",
+      "plannedOuterExecutor": {
+        "address": "0x38869bf66a61cF6bDB996A6aE40D5853Fd43B526",
+        "kind": "MULTISEND",
+        "operation": 1,
+        "runtimeCodeHash": "0x0e4f7fc66550a322d1e7688e181b75e217e662a4f3f4d6a29b22bc61217c4b77"
+      },
+      "receiptEvidence": {
+        "blockHash": "0x7837afc62dae2424eebea722ef8e90516aae4d213b466eb5cf8fd805b079ea24",
+        "blockHeaderCanonicalJsonSha256": "sha256:bb5ee2639c9ed7fbdcc7ad129bce68c545b9d4d03f8b66584e165afb95ef9ed2",
+        "blockNumber": 25690297,
+        "canonicalJsonSha256": "sha256:fe86366d915e2f939a475278a1c30125721f6069d900b89daf2277b0ca3d0c3f",
+        "fileSha256": "sha256:545a7178ab5bcba885c665c8246073fa7c6c50ed742227b2351cd80f168d045f",
+        "path": "artifacts/mainnet/holder-distribution/bbe11886c86d/receipts/batch-001-public-evidence.json",
+        "rawReceiptCanonicalJsonSha256": "sha256:88283a52700575166fe28ccff4d4ef334128690818a97b1256369042d309c1ab",
+        "rawTransactionCanonicalJsonSha256": "sha256:3af33384a2518fd3ef18174a128e85d83d8dd7a0b9737d3e4c5407eefb31ba7a",
+        "safeTransactionCanonicalJsonSha256": "sha256:995dbf65e2bcbdda69de89bbfbb91e28da85937901d356ac1800f305b7c79e96",
+        "safeTxHash": "0x92143716582729a64751dd269a2dfd440b9fb8e190eb13132794131c50e2517f",
+        "transactionHash": "0xa06f2c6e85f3b406c64fbb3f39cff2b707f0d3a1cf982a9dbeb90202c0d0c0bd"
+      },
+      "recipientBalances": [
+        {
+          "afterRaw": "56865620156215692135000000",
+          "beforeRaw": "0",
+          "destinationAddress": "0x6be007b1befd60624a55b901095dc2f4218a6211",
+          "holderId": "v1-mainnet-0002"
+        },
+        {
+          "afterRaw": "19898658216406505657000000",
+          "beforeRaw": "0",
+          "destinationAddress": "0x37c441d73308f0778f73664a6ee1be96c43745ab",
+          "holderId": "v1-mainnet-0003"
+        },
+        {
+          "afterRaw": "18003608365208677308000000",
+          "beforeRaw": "0",
+          "destinationAddress": "0xe32cfba7afd85c04d7c608c98e429cc6a000858a",
+          "holderId": "v1-mainnet-0004"
+        },
+        {
+          "afterRaw": "10000000000000000000000000",
+          "beforeRaw": "0",
+          "destinationAddress": "0x706df7f43f2d552928c72c04f6bd7b056d76b336",
+          "holderId": "v1-mainnet-0005"
+        },
+        {
+          "afterRaw": "5020982682245025491000000",
+          "beforeRaw": "0",
+          "destinationAddress": "0xd15749a7ae26cbab8f56831e029471d4cc756082",
+          "holderId": "v1-mainnet-0006"
+        },
+        {
+          "afterRaw": "1524956194156863776000000",
+          "beforeRaw": "0",
+          "destinationAddress": "0x83ff1cd3ae8e7a2d55a43815985b11d41540ac65",
+          "holderId": "v1-mainnet-0007"
+        },
+        {
+          "afterRaw": "948059794773655813000000",
+          "beforeRaw": "0",
+          "destinationAddress": "0xad711454019916c9c170426c7c8f38bde739de57",
+          "holderId": "v1-mainnet-0008"
+        },
+        {
+          "afterRaw": "865000044816488073000000",
+          "beforeRaw": "0",
+          "destinationAddress": "0xa22d7cb335dfbdd6338be3dafa46284e71effdc2",
+          "holderId": "v1-mainnet-0009"
+        },
+        {
+          "afterRaw": "852437731810681454000000",
+          "beforeRaw": "0",
+          "destinationAddress": "0xfd00644213cc50dab420298ac4a103a11d79d4f1",
+          "holderId": "v1-mainnet-0010"
+        },
+        {
+          "afterRaw": "840605974156609188000000",
+          "beforeRaw": "0",
+          "destinationAddress": "0x0a80a5921ff574795a9c4e01aed176d6276d3820",
+          "holderId": "v1-mainnet-0011"
+        },
+        {
+          "afterRaw": "215335945204563372000000",
+          "beforeRaw": "0",
+          "destinationAddress": "0x5a57ee9a7439f665639c25520d20c06b6a4cb20a",
+          "holderId": "v1-mainnet-0013"
+        },
+        {
+          "afterRaw": "111450000000000000000000",
+          "beforeRaw": "0",
+          "destinationAddress": "0xbefa5f098ab2804e7e409b8d683994e1b0e45849",
+          "holderId": "v1-mainnet-0014"
+        },
+        {
+          "afterRaw": "9003848404187421000000",
+          "beforeRaw": "0",
+          "destinationAddress": "0x873816603bd7eb400ef89364e2d8ea4ac5c490e2",
+          "holderId": "v1-mainnet-0015"
+        },
+        {
+          "afterRaw": "71243791691435985000000",
+          "beforeRaw": "0",
+          "destinationAddress": "0xcf89b519825876c7ac6dfe56a1caa35abfce565f",
+          "holderId": "v1-mainnet-0016"
+        },
+        {
+          "afterRaw": "43116827566299812000000",
+          "beforeRaw": "0",
+          "destinationAddress": "0x219d05ac1ccff122495cfea25a8fc059e19fae94",
+          "holderId": "v1-mainnet-0018"
+        },
+        {
+          "afterRaw": "25620000000000000000000",
+          "beforeRaw": "0",
+          "destinationAddress": "0x5eeed48afb574271d5150aaaa254dc791a5d981a",
+          "holderId": "v1-mainnet-0019"
+        },
+        {
+          "afterRaw": "23000000000000000000000",
+          "beforeRaw": "0",
+          "destinationAddress": "0x7637b9b75f7036683dd92664bfd693401be04b67",
+          "holderId": "v1-mainnet-0020"
+        },
+        {
+          "afterRaw": "54786299374436916000000",
+          "beforeRaw": "0",
+          "destinationAddress": "0x2eed6597e3f4762b907e194a62ac678de1186120",
+          "holderId": "v1-mainnet-0021"
+        },
+        {
+          "afterRaw": "7341061149199077000000",
+          "beforeRaw": "0",
+          "destinationAddress": "0xaa41d96d5ca0a9e4a1537988469e918c620ae445",
+          "holderId": "v1-mainnet-0022"
+        },
+        {
+          "afterRaw": "4000000000000000000000",
+          "beforeRaw": "0",
+          "destinationAddress": "0xda4368a900a6010493f30639c5f71ccb79ad53da",
+          "holderId": "v1-mainnet-0023"
+        }
+      ],
+      "recipientCount": 20,
+      "recordRange": [
+        "v1-mainnet-0002",
+        "v1-mainnet-0023"
+      ],
+      "safe": "0x8Ce8072a64607cd867EF560df4bdDb94385b1720",
+      "safeNonce": 0,
+      "safeTxHash": "0x92143716582729a64751dd269a2dfd440b9fb8e190eb13132794131c50e2517f",
+      "signers": [
+        "0x54a9330f259377BcaC73b720a893603105D1B722",
+        "0xa6943955b5c13990dF9481722E71B5ed1EAe1679"
+      ],
+      "sourceBalanceAfterRaw": "94615173066819678522000000",
+      "sourceBalanceBeforeRaw": "210000000000000000000000000",
+      "threshold": 2
+    },
+    {
+      "batchAmountRaw": "23472711854391441000000",
+      "batchNumber": 2,
+      "blockHash": "0xc8e374972fd201446b2c984fd75c62a217d09937a2b566cebb2cb283931f4b67",
+      "blockNumber": 25690308,
+      "executedOuterExecutor": {
+        "address": "0x9641d764fc13c8B624c04430C7356C1C7C8102e2",
+        "kind": "MULTISEND_CALL_ONLY",
+        "operation": 1,
+        "runtimeCodeHash": "0xecd5bd14a08c5d2122379900b2f272bdf107a7e92423c10dd5fe3254386c9939"
+      },
+      "executionTransactionHash": "0xf462d0a9dfc42d62a31d735d3a96a5e37ff8f073b3c468f9866a103902f6d389",
+      "gasUsed": "337730",
+      "packageCanonicalJsonSha256": "sha256:962bb7b323e71b4413770446830ba8466b269fdc3ff97feca578d1a5d912d21c",
+      "packageFileSha256": "sha256:ba605c7ef8bd1a86499a125f049a7de0690630e6e1285218a9f4846069478bdb",
+      "plannedOuterExecutor": {
+        "address": "0x38869bf66a61cF6bDB996A6aE40D5853Fd43B526",
+        "kind": "MULTISEND",
+        "operation": 1,
+        "runtimeCodeHash": "0x0e4f7fc66550a322d1e7688e181b75e217e662a4f3f4d6a29b22bc61217c4b77"
+      },
+      "receiptEvidence": {
+        "blockHash": "0xc8e374972fd201446b2c984fd75c62a217d09937a2b566cebb2cb283931f4b67",
+        "blockHeaderCanonicalJsonSha256": "sha256:bed754acff32372b82144be098d8be2aaadcb563e08a3a979b5e0f0847b77124",
+        "blockNumber": 25690308,
+        "canonicalJsonSha256": "sha256:ad208a6df93e49a29fe14ad4c6be61969645ed0d1680b06001f83a9e62d7cd03",
+        "fileSha256": "sha256:529b71288cee5a2858ebaef44da2cef70dd96535edb2d0df80347eaea7f99a08",
+        "path": "artifacts/mainnet/holder-distribution/bbe11886c86d/receipts/batch-002-public-evidence.json",
+        "rawReceiptCanonicalJsonSha256": "sha256:8d05e88af9ae9095f5b6ef68f9f8922142774e3298231fb806304cfd45334677",
+        "rawTransactionCanonicalJsonSha256": "sha256:7e7c909fa14cb7290f09b0874aba5e074757136d32473c82ee34d19f615bb619",
+        "safeTransactionCanonicalJsonSha256": "sha256:80fd9fd68c4c0a468792e4c08766e55051bb6da02cc93e2a48bf3331ae0d10c1",
+        "safeTxHash": "0xdb9b5059936853099dd5ccb23a49e168e57559d08a78ca36e58d80846eaf19bc",
+        "transactionHash": "0xf462d0a9dfc42d62a31d735d3a96a5e37ff8f073b3c468f9866a103902f6d389"
+      },
+      "recipientBalances": [
+        {
+          "afterRaw": "3655622955813256000000",
+          "beforeRaw": "0",
+          "destinationAddress": "0xcb17ea8c4b0f869d1a5837e6764b355f1dbb90cb",
+          "holderId": "v1-mainnet-0025"
+        },
+        {
+          "afterRaw": "3655622955813256000000",
+          "beforeRaw": "0",
+          "destinationAddress": "0xf20fee5b0233c67c1377013937c893188f85e412",
+          "holderId": "v1-mainnet-0026"
+        },
+        {
+          "afterRaw": "3641569697193433000000",
+          "beforeRaw": "0",
+          "destinationAddress": "0x7e77b27607f6736beb767078ca27c5249a1e37df",
+          "holderId": "v1-mainnet-0027"
+        },
+        {
+          "afterRaw": "3619896252215723000000",
+          "beforeRaw": "0",
+          "destinationAddress": "0xb2c23eed316e7ee29a758dcc194616a03b5cbe57",
+          "holderId": "v1-mainnet-0028"
+        },
+        {
+          "afterRaw": "3499999993355773000000",
+          "beforeRaw": "0",
+          "destinationAddress": "0x92070978459b129f2a3c0206a7ce8ce1420dc241",
+          "holderId": "v1-mainnet-0029"
+        },
+        {
+          "afterRaw": "3000000000000000000000",
+          "beforeRaw": "0",
+          "destinationAddress": "0x1699520ace8741c9359126f3cecf5b800abe689f",
+          "holderId": "v1-mainnet-0030"
+        },
+        {
+          "afterRaw": "1400000000000000000000",
+          "beforeRaw": "0",
+          "destinationAddress": "0x2bd0dc9b2e0463b2bfd1dfd558b32e8a467967fa",
+          "holderId": "v1-mainnet-0031"
+        },
+        {
+          "afterRaw": "1000000000000000000000",
+          "beforeRaw": "0",
+          "destinationAddress": "0x0f99f38ddc828216b9d7ab3ecfe2509cd88507fd",
+          "holderId": "v1-mainnet-0032"
+        }
+      ],
+      "recipientCount": 8,
+      "recordRange": [
+        "v1-mainnet-0025",
+        "v1-mainnet-0032"
+      ],
+      "safe": "0x8Ce8072a64607cd867EF560df4bdDb94385b1720",
+      "safeNonce": 1,
+      "safeTxHash": "0xdb9b5059936853099dd5ccb23a49e168e57559d08a78ca36e58d80846eaf19bc",
+      "signers": [
+        "0x54a9330f259377BcaC73b720a893603105D1B722",
+        "0xa6943955b5c13990dF9481722E71B5ed1EAe1679"
+      ],
+      "sourceBalanceAfterRaw": "94591700354965287081000000",
+      "sourceBalanceBeforeRaw": "94615173066819678522000000",
+      "threshold": 2
+    }
+  ],
+  "chainId": 1,
+  "checks": [
+    "FROZEN_MANIFEST_AND_PREFLIGHT_DIGESTS",
+    "FROZEN_PACKAGE_FILE_AND_CANONICAL_DIGESTS",
+    "SOURCE_COMMIT_AND_NONCE_RANGE",
+    "PUBLIC_SAFE_SERVICE_AND_RPC_EVIDENCE_DIGESTS",
+    "SAFE_TX_HASH_AND_EXECUTION_SUCCESS",
+    "OUTER_EXECUTOR_TARGET_OPERATION_AND_RUNTIME_HASH",
+    "EXACT_TRANSFER_EVENTS_AND_BALANCE_DELTAS",
+    "TOKEN_SUPPLY_MARKET_PAUSE_IMPLEMENTATION_AND_ROLE_INVARIANTS",
+    "SEPARATE_SOURCE_OUTFLOWS_AND_ALLOCATION_ACCOUNTING"
+  ],
+  "distributionPayloadSha256": "sha256:dead4ecc04a281a2751c374ff9da62ef2bc321a59706cf069abb41fbfe1134cc",
+  "economicReplayFingerprint": {
+    "sha256": "sha256:f5f5fe76a7d00f8c63fddfe847f4fad2ce31b3082112aa73e7b39c5b2778a81a",
+    "version": "1.0"
+  },
+  "executedRecipientCount": 28,
+  "executedTotalRaw": "115408299645034712919000000",
+  "executionStateFileSha256": "sha256:ea2debb9328a0350509c5a02d1c5d1cb7ea8abb5fbdbd0ed9a6ccaec9a17c25d",
+  "executionStatePath": "artifacts/mainnet/holder-distribution/execution-state.json",
+  "executionTransactions": [
+    "0xa06f2c6e85f3b406c64fbb3f39cff2b707f0d3a1cf982a9dbeb90202c0d0c0bd",
+    "0xd8ce48fc4a29aae47c5bb0e23d7a8b4ea4850bb66dc93b49b205ff1ff924c924",
+    "0xf462d0a9dfc42d62a31d735d3a96a5e37ff8f073b3c468f9866a103902f6d389"
+  ],
+  "firstBlock": 25690297,
+  "invariantsAfter": {
+    "implementationSlot": "0x0000000000000000000000001e3f32578c2c2f1b180d9d419e0996a642a49b69",
+    "marketOpen": "false",
+    "paused": "false",
+    "roleBindings": {
+      "DEFAULT_ADMIN_ROLE": {
+        "account": "0xa3A7bBf07D49F66F00E298bac81A1d791E389E53",
+        "hasRole": "true",
+        "role": "0x0000000000000000000000000000000000000000000000000000000000000000"
+      },
+      "MARKET_MANAGER_ROLE": {
+        "account": "0xa3A7bBf07D49F66F00E298bac81A1d791E389E53",
+        "hasRole": "true",
+        "role": "0x959ec338079b71742207829b3534c23a2ddd8bcc180652a0ea6677af748b5fed"
+      },
+      "PAUSER_ROLE": {
+        "account": "0x5477D8bb93cbC48442b58758d4475D36F8F79e5a",
+        "hasRole": "true",
+        "role": "0x65d7a28e3265b37a6474929f336521b332c1681b933f6cb9f3376673440d862a"
+      },
+      "UNPAUSER_ROLE": {
+        "account": "0xa3A7bBf07D49F66F00E298bac81A1d791E389E53",
+        "hasRole": "true",
+        "role": "0x427da25fe773164f88948d3e215c94b6554e2ed5e5f203a821c9f2f6131cf75a"
+      },
+      "UPGRADER_ROLE": {
+        "account": "0xa3A7bBf07D49F66F00E298bac81A1d791E389E53",
+        "hasRole": "true",
+        "role": "0x189ab7a9244df0848122154315af71fe140f3db0fe014031783b0946b8c9d2e3"
+      }
+    },
+    "totalSupplyRaw": "1000000000000000000000000000"
+  },
+  "invariantsBefore": {
+    "implementationSlot": "0x0000000000000000000000001e3f32578c2c2f1b180d9d419e0996a642a49b69",
+    "marketOpen": "false",
+    "paused": "false",
+    "roleBindings": {
+      "DEFAULT_ADMIN_ROLE": {
+        "account": "0xa3A7bBf07D49F66F00E298bac81A1d791E389E53",
+        "hasRole": "true",
+        "role": "0x0000000000000000000000000000000000000000000000000000000000000000"
+      },
+      "MARKET_MANAGER_ROLE": {
+        "account": "0xa3A7bBf07D49F66F00E298bac81A1d791E389E53",
+        "hasRole": "true",
+        "role": "0x959ec338079b71742207829b3534c23a2ddd8bcc180652a0ea6677af748b5fed"
+      },
+      "PAUSER_ROLE": {
+        "account": "0x5477D8bb93cbC48442b58758d4475D36F8F79e5a",
+        "hasRole": "true",
+        "role": "0x65d7a28e3265b37a6474929f336521b332c1681b933f6cb9f3376673440d862a"
+      },
+      "UNPAUSER_ROLE": {
+        "account": "0xa3A7bBf07D49F66F00E298bac81A1d791E389E53",
+        "hasRole": "true",
+        "role": "0x427da25fe773164f88948d3e215c94b6554e2ed5e5f203a821c9f2f6131cf75a"
+      },
+      "UPGRADER_ROLE": {
+        "account": "0xa3A7bBf07D49F66F00E298bac81A1d791E389E53",
+        "hasRole": "true",
+        "role": "0x189ab7a9244df0848122154315af71fe140f3db0fe014031783b0946b8c9d2e3"
+      }
+    },
+    "totalSupplyRaw": "1000000000000000000000000000"
+  },
+  "lastBlock": 25696283,
+  "manifestFileSha256": "sha256:ccfb1b64d982cdef5f7a84263e26bcbfee327d5485c71d07b175104316b1185d",
+  "manifestHash": "sha256:bbe11886c86dc0f35231dc75aa41369302cf129f8c5c021c18249f13e0bd5c90",
+  "manifestPath": "artifacts/mainnet/holder-distribution/rewards-y1-direct-holder-distribution-25690239.json",
+  "network": "mainnet",
+  "preflightFileSha256": "sha256:b8c264f8714705697c41aa082b60edfb8ccb593c6687b31ae5c7ef4479917cb0",
+  "schemaVersion": "1.0",
+  "separateSourceOutflows": [
+    {
+      "amountRaw": "100000000000000000000000",
+      "blockHash": "0xd8523d2c923bd35c8d1f5f53ab425a371a3eb319a4b6ba75e8bd9dff91cf1f03",
+      "blockNumber": 25696283,
+      "classification": "SEPARATE_RECEIPTED_SOURCE_OUTFLOW",
+      "executionTransactionHash": "0xd8ce48fc4a29aae47c5bb0e23d7a8b4ea4850bb66dc93b49b205ff1ff924c924",
+      "gasUsed": "100824",
+      "outflowId": "rewards-y1-safe-nonce-002-direct-100000-bini",
+      "reason": "Separately approved and executed 100,000 BINI direct transfer; not a record in the 28-recipient holder manifest.",
+      "receiptEvidence": {
+        "blockHash": "0xd8523d2c923bd35c8d1f5f53ab425a371a3eb319a4b6ba75e8bd9dff91cf1f03",
+        "blockHeaderCanonicalJsonSha256": "sha256:2626c0540bfc84cfa48d91b64de413bf2cb4abba252e17db48ede6ba7c4100b6",
+        "blockNumber": 25696283,
+        "canonicalJsonSha256": "sha256:93a4949980ead207403f126375a9cb39fa435a966eac42e46351bf677a6ddc94",
+        "fileSha256": "sha256:a8319a68ee75f989742fb7cf8801bcfc8754341013b62b83c1808f3441ca614c",
+        "path": "artifacts/mainnet/holder-distribution/source-outflows/rewards-y1-safe-nonce-002-direct-100000-bini-public-evidence.json",
+        "rawReceiptCanonicalJsonSha256": "sha256:62a1fe3349740f8980757358a31a36d13c23cc23bea4fb34f025964e1d7b5bc3",
+        "rawTransactionCanonicalJsonSha256": "sha256:47e03e52798ce8cd77d2b3c99ded5c0322a64b8dc4481bb0a1d7cd4f0a5a813b",
+        "safeTransactionCanonicalJsonSha256": "sha256:dce280e6210e37eea4f9fcf6386e280fc16865d5bda89e7632f41b8f29cdf46f",
+        "safeTxHash": "0xfdaecc9e82539aaac0732e2be409a46ee53fc79b346a4defbcd8dd531062a416",
+        "transactionHash": "0xd8ce48fc4a29aae47c5bb0e23d7a8b4ea4850bb66dc93b49b205ff1ff924c924"
+      },
+      "recipient": "0x2EE853b1cFdFb79C8Cb2502A404dDDA8b733c401",
+      "recipientBalanceAfterRaw": "100000000000000000000000",
+      "recipientBalanceBeforeRaw": "0",
+      "relationshipToManifest": "OUTSIDE_CURRENT_HOLDER_MANIFEST",
+      "safeNonce": 2,
+      "safeTxHash": "0xfdaecc9e82539aaac0732e2be409a46ee53fc79b346a4defbcd8dd531062a416",
+      "signers": [
+        "0x54a9330f259377BcaC73b720a893603105D1B722",
+        "0xa6943955b5c13990dF9481722E71B5ed1EAe1679"
+      ],
+      "sourceAllocationId": "rewards-year-1",
+      "sourceBalanceAfterRaw": "94491700354965287081000000",
+      "sourceBalanceBeforeRaw": "94591700354965287081000000",
+      "sourceSafe": "0x8ce8072a64607cd867ef560df4bddb94385b1720",
+      "threshold": 2,
+      "tokenProxy": "0x5a76a2830859c321a50937a22fde571fbf4810f3"
+    }
+  ],
+  "sourceAccounting": {
+    "closingBalanceBlockHash": "0xd8523d2c923bd35c8d1f5f53ab425a371a3eb319a4b6ba75e8bd9dff91cf1f03",
+    "closingBalanceBlockNumber": 25696283,
+    "closingBalanceRaw": "94491700354965287081000000",
+    "equation": "openingBalanceRaw - totalReceiptedOutflowRaw = closingBalanceRaw",
+    "manifestOutflowRaw": "115408299645034712919000000",
+    "movementCount": 3,
+    "openingBalanceBlockNumber": 25690296,
+    "openingBalanceRaw": "210000000000000000000000000",
+    "preflightSourceBalanceRaw": "210000000000000000000000000",
+    "separateReceiptedOutflowRaw": "100000000000000000000000",
+    "totalReceiptedOutflowRaw": "115508299645034712919000000",
+    "verified": true
+  },
+  "sourceAllocationId": "rewards-year-1",
+  "sourceCommit": "e307b7940d1298b7ae1da6518448ef1c5b42356e",
+  "sourceSafe": "0x8ce8072a64607cd867ef560df4bddb94385b1720",
+  "startingSafeNonce": 0,
+  "status": "VERIFIED_IDEMPOTENT",
+  "tokenProxy": "0x5a76a2830859c321a50937a22fde571fbf4810f3",
+  "verificationMode": "READ_ONLY_ETHEREUM_MAINNET_ARCHIVE_RPC",
+  "verifiedAt": "2026-10-09T11:03:26Z"
+}

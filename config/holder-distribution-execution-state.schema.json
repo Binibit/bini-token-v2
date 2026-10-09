@@ -1,0 +1,217 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://binibit.com/schemas/holder-distribution-execution-state.schema.json",
+  "title": "BINI V2 holder-distribution lifecycle and immutable execution bindings",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schemaVersion",
+    "network",
+    "chainId",
+    "currentManifestHash",
+    "observedAt",
+    "manifests",
+    "sourceOutflows"
+  ],
+  "properties": {
+    "schemaVersion": {"const": "1.0"},
+    "network": {"enum": ["sepolia", "mainnet"]},
+    "chainId": {"type": "integer", "minimum": 1},
+    "currentManifestHash": {"$ref": "#/$defs/sha256"},
+    "observedAt": {"type": "string", "format": "date-time"},
+    "manifests": {
+      "type": "array",
+      "minItems": 1,
+      "items": {"$ref": "#/$defs/manifestState"}
+    },
+    "sourceOutflows": {
+      "type": "array",
+      "items": {"$ref": "#/$defs/sourceOutflow"}
+    }
+  },
+  "$defs": {
+    "address": {
+      "type": "string",
+      "pattern": "^0x(?!0{40}$)[0-9a-fA-F]{40}$"
+    },
+    "hash": {
+      "type": "string",
+      "pattern": "^0x[0-9a-fA-F]{64}$"
+    },
+    "sha256": {
+      "type": "string",
+      "pattern": "^sha256:[0-9a-f]{64}$"
+    },
+    "repositoryPath": {
+      "type": "string",
+      "minLength": 1,
+      "pattern": "^(?!/)(?!.*(?:^|/)\\.\\.(?:/|$)).+$"
+    },
+    "executor": {
+      "oneOf": [
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["kind", "address", "runtimeCodeHash", "operation"],
+          "properties": {
+            "kind": {"const": "DIRECT_CALL"},
+            "address": {"$ref": "#/$defs/address"},
+            "runtimeCodeHash": {"type": "null"},
+            "operation": {"const": 0}
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["kind", "address", "runtimeCodeHash", "operation"],
+          "properties": {
+            "kind": {"enum": ["MULTISEND", "MULTISEND_CALL_ONLY"]},
+            "address": {"$ref": "#/$defs/address"},
+            "runtimeCodeHash": {"$ref": "#/$defs/hash"},
+            "operation": {"const": 1}
+          }
+        }
+      ]
+    },
+    "execution": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["safeTxHash", "transactionHash", "blockNumber", "blockHash"],
+      "properties": {
+        "safeTxHash": {"$ref": "#/$defs/hash"},
+        "transactionHash": {"$ref": "#/$defs/hash"},
+        "blockNumber": {"type": "integer", "minimum": 1},
+        "blockHash": {"$ref": "#/$defs/hash"}
+      }
+    },
+    "receiptEvidence": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "path", "fileSha256", "canonicalJsonSha256", "safeTxHash",
+        "transactionHash", "blockNumber", "blockHash"
+      ],
+      "properties": {
+        "path": {"$ref": "#/$defs/repositoryPath"},
+        "fileSha256": {"$ref": "#/$defs/sha256"},
+        "canonicalJsonSha256": {"$ref": "#/$defs/sha256"},
+        "safeTxHash": {"$ref": "#/$defs/hash"},
+        "transactionHash": {"$ref": "#/$defs/hash"},
+        "blockNumber": {"type": "integer", "minimum": 1},
+        "blockHash": {"$ref": "#/$defs/hash"}
+      }
+    },
+    "economicReplayFingerprint": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["version", "sha256"],
+      "properties": {
+        "version": {"const": "1.0"},
+        "sha256": {"$ref": "#/$defs/sha256"}
+      }
+    },
+    "package": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "batchNumber",
+        "expectedSafeNonce",
+        "path",
+        "fileSha256",
+        "canonicalJsonSha256",
+        "plannedOuterExecutor",
+        "executedOuterExecutor",
+        "execution",
+        "receiptEvidence"
+      ],
+      "properties": {
+        "batchNumber": {"type": "integer", "minimum": 1},
+        "expectedSafeNonce": {"type": "integer", "minimum": 0},
+        "path": {"$ref": "#/$defs/repositoryPath"},
+        "fileSha256": {"$ref": "#/$defs/sha256"},
+        "canonicalJsonSha256": {"$ref": "#/$defs/sha256"},
+        "plannedOuterExecutor": {"$ref": "#/$defs/executor"},
+        "executedOuterExecutor": {
+          "oneOf": [{"type": "null"}, {"$ref": "#/$defs/executor"}]
+        },
+        "execution": {
+          "oneOf": [{"type": "null"}, {"$ref": "#/$defs/execution"}]
+        },
+        "receiptEvidence": {
+          "oneOf": [{"type": "null"}, {"$ref": "#/$defs/receiptEvidence"}]
+        }
+      }
+    },
+    "preflight": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["path", "fileSha256", "canonicalJsonSha256", "startingSafeNonce"],
+      "properties": {
+        "path": {"$ref": "#/$defs/repositoryPath"},
+        "fileSha256": {"$ref": "#/$defs/sha256"},
+        "canonicalJsonSha256": {"$ref": "#/$defs/sha256"},
+        "startingSafeNonce": {"type": "integer", "minimum": 0}
+      }
+    },
+    "manifestState": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "manifestHash",
+        "distributionPayloadSha256",
+        "economicReplayFingerprint",
+        "manifestPath",
+        "manifestFileSha256",
+        "sourceCommit",
+        "state",
+        "supersededBy",
+        "reason",
+        "timelock",
+        "preflight",
+        "packages"
+      ],
+      "properties": {
+        "manifestHash": {"$ref": "#/$defs/sha256"},
+        "distributionPayloadSha256": {"$ref": "#/$defs/sha256"},
+        "economicReplayFingerprint": {"$ref": "#/$defs/economicReplayFingerprint"},
+        "manifestPath": {"$ref": "#/$defs/repositoryPath"},
+        "manifestFileSha256": {"$ref": "#/$defs/sha256"},
+        "sourceCommit": {"type": "string", "pattern": "^[0-9a-f]{40}$"},
+        "state": {"enum": ["ACTIVE", "EXECUTED", "SUPERSEDED"]},
+        "supersededBy": {
+          "oneOf": [{"type": "null"}, {"$ref": "#/$defs/sha256"}]
+        },
+        "reason": {"type": "string", "minLength": 1},
+        "timelock": {"$ref": "#/$defs/address"},
+        "preflight": {"$ref": "#/$defs/preflight"},
+        "packages": {
+          "type": "array",
+          "minItems": 1,
+          "items": {"$ref": "#/$defs/package"}
+        }
+      }
+    },
+    "sourceOutflow": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "outflowId", "classification", "relationshipToManifest",
+        "sourceAllocationId", "sourceSafe", "tokenProxy", "recipient",
+        "amountRaw", "safeNonce", "reason", "receiptEvidence"
+      ],
+      "properties": {
+        "outflowId": {"type": "string", "minLength": 1},
+        "classification": {"const": "SEPARATE_RECEIPTED_SOURCE_OUTFLOW"},
+        "relationshipToManifest": {"const": "OUTSIDE_CURRENT_HOLDER_MANIFEST"},
+        "sourceAllocationId": {"type": "string", "minLength": 1},
+        "sourceSafe": {"$ref": "#/$defs/address"},
+        "tokenProxy": {"$ref": "#/$defs/address"},
+        "recipient": {"$ref": "#/$defs/address"},
+        "amountRaw": {"type": "string", "pattern": "^[1-9][0-9]*$"},
+        "safeNonce": {"type": "integer", "minimum": 0},
+        "reason": {"type": "string", "minLength": 1},
+        "receiptEvidence": {"$ref": "#/$defs/receiptEvidence"}
+      }
+    }
+  }
+}

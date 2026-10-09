@@ -1,0 +1,301 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://binibit.com/schemas/holder-distribution-public-receipt.schema.json",
+  "title": "Public Safe Transaction Service and Ethereum RPC execution evidence",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schemaVersion",
+    "evidenceType",
+    "network",
+    "chainId",
+    "observedAt",
+    "sources",
+    "safeTransactionService",
+    "safeExecution",
+    "safeConfiguration",
+    "rawTransaction",
+    "rawReceipt",
+    "blockHeader",
+    "canonicalDigests"
+  ],
+  "properties": {
+    "schemaVersion": {"const": "1.0"},
+    "evidenceType": {"const": "SAFE_EXECUTION_PUBLIC_EVIDENCE"},
+    "network": {"const": "mainnet"},
+    "chainId": {"const": 1},
+    "observedAt": {"type": "string", "format": "date-time"},
+    "sources": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["safeTransactionServiceUrl", "rpcSources"],
+      "properties": {
+        "safeTransactionServiceUrl": {
+          "type": "string",
+          "pattern": "^https://api\\.safe\\.global/tx-service/eth/api/v1/multisig-transactions/0x[0-9a-f]{64}/$"
+        },
+        "rpcSources": {
+          "type": "array",
+          "minItems": 2,
+          "uniqueItems": true,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["url", "chainEvidenceCanonicalJsonSha256"],
+            "properties": {
+              "url": {
+                "enum": [
+                  "https://eth-mainnet.public.blastapi.io",
+                  "https://eth.drpc.org",
+                  "https://eth-pokt.nodies.app",
+                  "https://ethereum-rpc.publicnode.com"
+                ]
+              },
+              "chainEvidenceCanonicalJsonSha256": {"$ref": "#/$defs/sha256"}
+            }
+          }
+        }
+      }
+    },
+    "safeTransactionService": {"$ref": "#/$defs/safeService"},
+    "safeExecution": {"$ref": "#/$defs/safeExecution"},
+    "safeConfiguration": {"$ref": "#/$defs/safeConfiguration"},
+    "rawTransaction": {"$ref": "#/$defs/rawTransaction"},
+    "rawReceipt": {"$ref": "#/$defs/rawReceipt"},
+    "blockHeader": {"$ref": "#/$defs/blockHeader"},
+    "canonicalDigests": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "safeTransactionServiceCanonicalJsonSha256",
+        "safeExecutionCanonicalJsonSha256",
+        "safeConfigurationCanonicalJsonSha256",
+        "rawTransactionCanonicalJsonSha256",
+        "rawReceiptCanonicalJsonSha256",
+        "blockHeaderCanonicalJsonSha256",
+        "chainEvidenceCanonicalJsonSha256",
+        "evidencePayloadCanonicalJsonSha256"
+      ],
+      "properties": {
+        "safeTransactionServiceCanonicalJsonSha256": {"$ref": "#/$defs/sha256"},
+        "safeExecutionCanonicalJsonSha256": {"$ref": "#/$defs/sha256"},
+        "safeConfigurationCanonicalJsonSha256": {"$ref": "#/$defs/sha256"},
+        "rawTransactionCanonicalJsonSha256": {"$ref": "#/$defs/sha256"},
+        "rawReceiptCanonicalJsonSha256": {"$ref": "#/$defs/sha256"},
+        "blockHeaderCanonicalJsonSha256": {"$ref": "#/$defs/sha256"},
+        "chainEvidenceCanonicalJsonSha256": {"$ref": "#/$defs/sha256"},
+        "evidencePayloadCanonicalJsonSha256": {"$ref": "#/$defs/sha256"}
+      }
+    }
+  },
+  "$defs": {
+    "address": {"type": "string", "pattern": "^0x(?!0{40}$)[0-9a-fA-F]{40}$"},
+    "zeroAddressAllowed": {"type": "string", "pattern": "^0x[0-9a-fA-F]{40}$"},
+    "hash": {"type": "string", "pattern": "^0x[0-9a-fA-F]{64}$"},
+    "sha256": {"type": "string", "pattern": "^sha256:[0-9a-f]{64}$"},
+    "hexData": {"type": "string", "pattern": "^0x([0-9a-fA-F]{2})*$"},
+    "hexQuantity": {"type": "string", "pattern": "^0x[0-9a-fA-F]+$"},
+    "uint": {
+      "oneOf": [
+        {"type": "integer", "minimum": 0},
+        {"type": "string", "pattern": "^[0-9]+$"}
+      ]
+    },
+    "safeTransaction": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "to", "value", "data", "operation", "safeTxGas", "baseGas",
+        "gasPrice", "gasToken", "refundReceiver", "nonce"
+      ],
+      "properties": {
+        "to": {"$ref": "#/$defs/address"},
+        "value": {"$ref": "#/$defs/uint"},
+        "data": {"$ref": "#/$defs/hexData"},
+        "operation": {"enum": [0, 1]},
+        "safeTxGas": {"$ref": "#/$defs/uint"},
+        "baseGas": {"$ref": "#/$defs/uint"},
+        "gasPrice": {"$ref": "#/$defs/uint"},
+        "gasToken": {"$ref": "#/$defs/zeroAddressAllowed"},
+        "refundReceiver": {"$ref": "#/$defs/zeroAddressAllowed"},
+        "nonce": {"$ref": "#/$defs/uint"}
+      }
+    },
+    "confirmation": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["owner", "signature", "signatureType", "submissionDate"],
+      "properties": {
+        "owner": {"$ref": "#/$defs/address"},
+        "signature": {"type": "string", "pattern": "^0x[0-9a-fA-F]{130}$"},
+        "signatureType": {"type": "string", "minLength": 1},
+        "submissionDate": {"type": "string", "format": "date-time"}
+      }
+    },
+    "safeService": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "safe", "nonce", "safeTxHash", "to", "value", "data", "operation",
+        "safeTxGas", "baseGas", "gasPrice", "gasToken", "refundReceiver",
+        "confirmationsRequired", "confirmations", "signatures", "executor",
+        "isExecuted", "isSuccessful", "transactionHash", "blockNumber",
+        "gasUsed", "fee", "payment", "submissionDate", "executionDate", "origin"
+      ],
+      "properties": {
+        "safe": {"$ref": "#/$defs/address"},
+        "nonce": {"type": "integer", "minimum": 0},
+        "safeTxHash": {"$ref": "#/$defs/hash"},
+        "to": {"$ref": "#/$defs/address"},
+        "value": {"type": "string", "pattern": "^[0-9]+$"},
+        "data": {"$ref": "#/$defs/hexData"},
+        "operation": {"enum": [0, 1]},
+        "safeTxGas": {"type": "integer", "minimum": 0},
+        "baseGas": {"type": "integer", "minimum": 0},
+        "gasPrice": {"type": "string", "pattern": "^[0-9]+$"},
+        "gasToken": {"$ref": "#/$defs/zeroAddressAllowed"},
+        "refundReceiver": {"$ref": "#/$defs/zeroAddressAllowed"},
+        "confirmationsRequired": {"type": "integer", "minimum": 1},
+        "confirmations": {
+          "type": "array", "minItems": 1, "uniqueItems": true,
+          "items": {"$ref": "#/$defs/confirmation"}
+        },
+        "signatures": {"type": "string", "pattern": "^0x([0-9a-fA-F]{2})+$"},
+        "executor": {"$ref": "#/$defs/address"},
+        "isExecuted": {"const": true},
+        "isSuccessful": {"const": true},
+        "transactionHash": {"$ref": "#/$defs/hash"},
+        "blockNumber": {"type": "integer", "minimum": 1},
+        "gasUsed": {"type": "integer", "minimum": 1},
+        "fee": {"type": "string", "pattern": "^[0-9]+$"},
+        "payment": {"type": "string", "pattern": "^[0-9]+$"},
+        "submissionDate": {"type": "string", "format": "date-time"},
+        "executionDate": {"type": "string", "format": "date-time"},
+        "origin": {"oneOf": [{"type": "string"}, {"type": "null"}]}
+      }
+    },
+    "safeExecution": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["safe", "safeTxHash", "nonce", "transaction", "signers", "threshold"],
+      "properties": {
+        "safe": {"$ref": "#/$defs/address"},
+        "safeTxHash": {"$ref": "#/$defs/hash"},
+        "nonce": {"type": "integer", "minimum": 0},
+        "transaction": {"$ref": "#/$defs/safeTransaction"},
+        "signers": {
+          "type": "array", "minItems": 1, "uniqueItems": true,
+          "items": {"$ref": "#/$defs/address"}
+        },
+        "threshold": {"type": "integer", "minimum": 1}
+      }
+    },
+    "safeConfiguration": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["blockNumber", "blockHash", "owners", "threshold"],
+      "properties": {
+        "blockNumber": {"type": "integer", "minimum": 1},
+        "blockHash": {"$ref": "#/$defs/hash"},
+        "owners": {
+          "type": "array", "minItems": 1, "uniqueItems": true,
+          "items": {"$ref": "#/$defs/address"}
+        },
+        "threshold": {"type": "integer", "minimum": 1}
+      }
+    },
+    "rawTransaction": {
+      "type": "object",
+      "required": [
+        "blockHash", "blockNumber", "from", "gas", "gasPrice", "hash", "input",
+        "nonce", "to", "transactionIndex", "value", "type", "chainId", "r", "s", "v"
+      ],
+      "properties": {
+        "blockHash": {"$ref": "#/$defs/hash"},
+        "blockNumber": {"$ref": "#/$defs/hexQuantity"},
+        "from": {"$ref": "#/$defs/address"},
+        "gas": {"$ref": "#/$defs/hexQuantity"},
+        "gasPrice": {"$ref": "#/$defs/hexQuantity"},
+        "hash": {"$ref": "#/$defs/hash"},
+        "input": {"$ref": "#/$defs/hexData"},
+        "nonce": {"$ref": "#/$defs/hexQuantity"},
+        "to": {"$ref": "#/$defs/address"},
+        "transactionIndex": {"$ref": "#/$defs/hexQuantity"},
+        "value": {"$ref": "#/$defs/hexQuantity"},
+        "type": {"$ref": "#/$defs/hexQuantity"},
+        "chainId": {"$ref": "#/$defs/hexQuantity"},
+        "r": {"$ref": "#/$defs/hexQuantity"},
+        "s": {"$ref": "#/$defs/hexQuantity"},
+        "v": {"$ref": "#/$defs/hexQuantity"}
+      }
+    },
+    "log": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "address", "topics", "data", "blockNumber", "transactionHash",
+        "transactionIndex", "blockHash", "logIndex", "removed"
+      ],
+      "properties": {
+        "address": {"$ref": "#/$defs/address"},
+        "topics": {
+          "type": "array", "minItems": 1,
+          "items": {"$ref": "#/$defs/hash"}
+        },
+        "data": {"$ref": "#/$defs/hexData"},
+        "blockNumber": {"$ref": "#/$defs/hexQuantity"},
+        "transactionHash": {"$ref": "#/$defs/hash"},
+        "transactionIndex": {"$ref": "#/$defs/hexQuantity"},
+        "blockHash": {"$ref": "#/$defs/hash"},
+        "logIndex": {"$ref": "#/$defs/hexQuantity"},
+        "removed": {"const": false}
+      }
+    },
+    "rawReceipt": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "blockHash", "blockNumber", "contractAddress", "cumulativeGasUsed",
+        "effectiveGasPrice", "from", "gasUsed", "logs", "logsBloom", "status",
+        "to", "transactionHash", "transactionIndex", "type"
+      ],
+      "properties": {
+        "blockHash": {"$ref": "#/$defs/hash"},
+        "blockNumber": {"$ref": "#/$defs/hexQuantity"},
+        "contractAddress": {"type": "null"},
+        "cumulativeGasUsed": {"$ref": "#/$defs/hexQuantity"},
+        "effectiveGasPrice": {"$ref": "#/$defs/hexQuantity"},
+        "from": {"$ref": "#/$defs/address"},
+        "gasUsed": {"$ref": "#/$defs/hexQuantity"},
+        "logs": {"type": "array", "minItems": 1, "items": {"$ref": "#/$defs/log"}},
+        "logsBloom": {"type": "string", "pattern": "^0x[0-9a-fA-F]{512}$"},
+        "status": {"const": "0x1"},
+        "to": {"$ref": "#/$defs/address"},
+        "transactionHash": {"$ref": "#/$defs/hash"},
+        "transactionIndex": {"$ref": "#/$defs/hexQuantity"},
+        "type": {"$ref": "#/$defs/hexQuantity"}
+      }
+    },
+    "blockHeader": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "number", "hash", "parentHash", "timestamp", "stateRoot", "receiptsRoot",
+        "transactionsRoot", "logsBloom", "gasUsed", "gasLimit", "baseFeePerGas"
+      ],
+      "properties": {
+        "number": {"$ref": "#/$defs/hexQuantity"},
+        "hash": {"$ref": "#/$defs/hash"},
+        "parentHash": {"$ref": "#/$defs/hash"},
+        "timestamp": {"$ref": "#/$defs/hexQuantity"},
+        "stateRoot": {"$ref": "#/$defs/hash"},
+        "receiptsRoot": {"$ref": "#/$defs/hash"},
+        "transactionsRoot": {"$ref": "#/$defs/hash"},
+        "logsBloom": {"type": "string", "pattern": "^0x[0-9a-fA-F]{512}$"},
+        "gasUsed": {"$ref": "#/$defs/hexQuantity"},
+        "gasLimit": {"$ref": "#/$defs/hexQuantity"},
+        "baseFeePerGas": {"$ref": "#/$defs/hexQuantity"}
+      }
+    }
+  }
+}
