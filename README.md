@@ -39,13 +39,39 @@ ERC-20 without restricting ordinary transfers. The absolute universal claim is
 therefore `BLOCKED`; the implemented minimal compromise is documented in
 [PRE_MARKET_DEX_POLICY.md](docs/architecture/PRE_MARKET_DEX_POLICY.md).
 
-## Status
+## Current Status
 
-`SCRIPTS_GREEN_SEPOLIA_REQUIRED`
+Observed on Ethereum mainnet through 2026-10-09:
 
-The Phase 1 mechanics are release-candidate code. Committed Sepolia values are
-illustrative and deliberately fail executable preflight. Sepolia rehearsal,
-ratified Safe addresses and an independent external audit remain outstanding.
+- BINI V2 proxy `0x5a76a2830859c321a50937a22fde571fbf4810f3`,
+  implementation `0x1e3f32578c2c2f1b180d9d419e0996a642a49b69` and Timelock
+  `0xa3A7bBf07D49F66F00E298bac81A1d791E389E53` are deployed;
+- total supply is `1,000,000,000 BINI`, `marketOpen=false`, `paused=false`, and
+  the Timelock delay is 48 hours;
+- all 12 Safe v1.4.1 proxies and the Genesis distribution are verified;
+- the Rewards Y1 holder distribution is receipt-reconciled against the actual
+  Safe `MultiSendCallOnly` executions, while its earlier package set is marked
+  `SUPERSEDED`;
+- the later nonce-2 direct transfer of `100,000 BINI` is receipted as a
+  separate Rewards Y1 source outflow, not as part of the 28-recipient manifest.
+
+The committed holder-distribution evidence includes the public Safe service
+records, exact Safe envelopes and signers, raw Ethereum transactions,
+receipts/logs, block headers and canonical digests for both manifest batches
+and the separate nonce-2 outflow. CI validates those inputs offline, their
+frozen lifecycle bindings and the final reconciliation schema. See
+[Rewards Y1 holder-distribution provenance](docs/evidence/HOLDER_DISTRIBUTION_PROVENANCE.md).
+
+This does not authorize a new Safe proposal, role/owner change, token upgrade,
+market opening or transfer. The live Timelock canceller model and the shared
+2-of-3 owner concentration remain explicit owner/security decisions.
+
+Historical RC/Sepolia material remains evidence for how the release was
+prepared; it is not the current deployment status. Cross-repository runtime,
+wallet, AA Liquidity and BaiDEX state is maintained in the sibling
+`bini-v2-market-making-service/docs/unified/` documentation. This repository
+remains the source of truth for Ethereum token, Safe, Timelock and distribution
+code/evidence.
 
 ## Verify
 

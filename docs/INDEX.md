@@ -1,5 +1,12 @@
 # Documentation Index
 
+## Current Cross-Repository Context
+
+The canonical current-state/system-map/registry/release-gate layer is maintained
+in the sibling `bini-v2-market-making-service/docs/unified/` directory. This
+index owns Ethereum token/Safe implementation and historical release evidence;
+RC documents below must not override newer on-chain evidence.
+
 ## RC2 Release Control
 
 - [RC2 verdict](../BINI_V2_RC2_PHASE1_SEPOLIA_VERDICT.md)
@@ -18,8 +25,10 @@
 ## Security
 
 - [Threat model](security/THREAT_MODEL.md)
+- [Timelock canceller and custody decision](governance/TIMELOCK_CANCELLER_AND_CUSTODY_DECISION.md)
 - [Internal security review](audit/INTERNAL_SECURITY_REVIEW.md)
 - [Release evidence](evidence/RELEASE_EVIDENCE.md)
+- [Rewards Y1 holder-distribution provenance](evidence/HOLDER_DISTRIBUTION_PROVENANCE.md)
 - [Security reporting policy](../SECURITY.md)
 
 ## Operations
@@ -51,3 +60,6 @@
 - `policy/allowed-selectors.json`: approved public ABI selectors
 - `policy/prohibited-selectors.json`: forbidden launch-version function names
 - `artifacts/release/`: generated release fingerprints
+- `artifacts/mainnet/holder-distribution/execution-state.json`: immutable
+  holder-manifest lifecycle, public receipt bindings and separate source
+  outflows
